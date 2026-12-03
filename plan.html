@@ -247,7 +247,7 @@ select.inp option{background:#1b1835}
 }
 @media print{.tabs,.top-actions,.site-nav{display:none!important}}
 
-/* ===== بوابة تسجيل الدخول (تغطي الصفحة كلها لين تدخل) ===== */
+/* ===== بوابة تسجيل الدخول ===== */
 .gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:var(--g-bg);color:var(--g-text);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;direction:rtl;overflow:auto}
 .gate[hidden]{display:none}
 .gate.t-dark{--g-bg:radial-gradient(900px 500px at 85% -10%,rgba(167,139,250,.14),transparent 60%),#0b0a16;--g-text:#f1effa;--g-muted:#a39fc0;--g-line:rgba(255,255,255,.14);--g-input:rgba(255,255,255,.05);--g-accent:#a78bfa;--g-on:#120c2b;--g-ring:rgba(167,139,250,.2);--g-err:#ff8d82}
@@ -269,13 +269,9 @@ select.inp option{background:#1b1835}
 .gate-spin[hidden]{display:none}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @media print{.gate{display:none!important}}
-.site-nav{gap:2px!important}.site-nav a{font-size:10.8px!important;padding:8px 0!important;white-space:nowrap!important}
-
-.site-nav a{font-size:12px!important;padding:9px 3px!important}
-
-.site-nav{gap:2px!important}.site-nav a{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:10.5px!important;font-weight:600;padding:7px 1px!important;line-height:1.25;white-space:nowrap!important;min-width:0}.site-nav a i{font-style:normal;font-size:17px;line-height:1}
-
-.site-nav{gap:2px!important;max-width:620px!important}.site-nav a{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:10px!important;font-weight:600;padding:7px 1px!important;line-height:1.25;white-space:nowrap!important;min-width:0;position:relative}.site-nav a i{font-style:normal;font-size:16px;line-height:1}
+.site-nav{gap:2px!important;max-width:620px!important}
+.site-nav a{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:10px!important;font-weight:600;padding:7px 1px!important;line-height:1.25;white-space:nowrap!important;min-width:0;position:relative}
+.site-nav a i{font-style:normal;font-size:16px;line-height:1}
 
 /* ===== خاص باليومية ===== */
 .pos{color:#3ddc97}.neg{color:#ff7a6e}
@@ -288,7 +284,6 @@ select.inp option{background:#1b1835}
 .plegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px;font-size:11px;color:var(--muted)}.plg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
 .card.hero[style*="--c"]{border-color:var(--c)}
 dialog#pf{width:min(520px,100vw)}
-.site-nav{max-width:620px!important}
 </style>
 </head>
 <body>
@@ -363,9 +358,6 @@ document.getElementById('gate-reload').onclick=function(){location.reload()};
 <div class="toast" id="toast"></div>
 <script>
 'use strict'
-/* =====================================================================
-   اليومية — تجمع كل الأقسام بجدول واحد: الحين وش أسوي، وبعدين وش عندي
-   ===================================================================== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7)
@@ -373,7 +365,6 @@ const clone=o=>JSON.parse(JSON.stringify(o))
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
 const HMONTHS=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة']
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']
-const DAYS_S=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت']
 const pad=n=>String(n).padStart(2,'0')
 const dstr=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d)
 const todayStr=()=>{const t=new Date();return dstr(t.getFullYear(),t.getMonth(),t.getDate())}
@@ -382,24 +373,19 @@ const dnOf=s=>{const [y,m,d]=P3(s);return Math.floor(Date.UTC(y,m-1,d)/86400000)
 const dateOfDn=n=>{const t=new Date(n*86400000);return dstr(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate())}
 const dowOf=s=>{const [y,m,d]=P3(s);return new Date(y,m-1,d).getDay()}
 const addDays=(s,n)=>dateOfDn(dnOf(s)+n)
-const weekStart=s=>addDays(s,-dowOf(s))
 const fmtD=s=>{const [,m,d]=P3(s);return d+' '+MONTHS[m-1]}
 const between=(a,b)=>dnOf(b)-dnOf(a)
-const nf0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0}),nf1=new Intl.NumberFormat('en-US',{maximumFractionDigits:1})
-const int=n=>nf0.format(Math.round(n)),num=n=>nf1.format(n)
+const nf0=new Intl.NumberFormat('en-US',{maximumFractionDigits:0})
+const int=n=>nf0.format(Math.round(n))
 const parseDec=s=>{s=String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬,\s]/g,'').replace('٫','.');const n=parseFloat(s);return isFinite(n)?n:NaN}
 const hm2m=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(s||'').trim());return m?(+m[1])*60+(+m[2]):NaN}
 const m2hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)}
 const t12=hm=>{const m=hm2m(hm);if(isNaN(m))return hm;const h=Math.floor(m/60)%24,mi=m%60,ap=h<12?'ص':'م',h12=h%12===0?12:h%12;return h12+':'+pad(mi)+' '+ap}
 const nowM=()=>{if(typeof window!=='undefined'&&window.__nowM!=null)return window.__nowM;const d=new Date();return d.getHours()*60+d.getMinutes()}
-const nowHM=()=>m2hm(nowM())
-const mod=(a,n)=>((a%n)+n)%n
-
 
 const X={rel:{settings:null,day:null,q:[]},fit:{settings:null,log:[],recent:[],ok:false},nut:{settings:null,log:[],buys:[],recent:[],ok:false},tech:{settings:null,nodes:[],sess:[],recent:[]},fin:{tx:[]},got:{}}
 const RS=()=>X.rel.settings||{}
-const S=()=>({city:RS().city||{lat:26.4207,lon:50.0888},off:RS().off||{}})   // مواقيت الصلاة تتبع إعدادات الدين
-/* ---------- التقويم الهجري + مواقيت الصلاة (أم القرى) ---------- */
+const S=()=>({city:RS().city||{lat:26.4207,lon:50.0888},off:RS().off||{}})
 const HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'})
 function hijri(date){const [y,m,d]=P3(date);const p=HF.formatToParts(new Date(y,m-1,d,12)),g=t=>+p.find(x=>x.type===t).value;return{d:g('day'),m:g('month'),y:g('year')}}
 const hStr=date=>{const h=hijri(date);return h.d+' '+HMONTHS[h.m-1]+' '+h.y}
@@ -421,22 +407,12 @@ function prayerTimes(date){
   r.isha=r.maghrib+(hijri(date).m===9?120:90)+(o.isha||0)
   return r
 }
-const PR_AR={fajr:'الفجر',sunrise:'الشروق',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'}
-function nextPrayer(){
-  const d=todayStr(),n=nowM(),t=prayerTimes(d)
-  for(const k of ['fajr','dhuhr','asr','maghrib','isha'])if(t[k]>n)return{k,m:t[k],in:Math.round(t[k]-n)}
-  const t2=prayerTimes(addDays(d,1));return{k:'fajr',m:t2.fajr,in:Math.round(t2.fajr+1440-n)}
-}
-const durStr=m=>{m=Math.max(0,Math.round(m));const h=Math.floor(m/60);return h?h+' س '+(m%60?m%60+' د':''):m+' د'}
+const PRL={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'}
 
-
-// محاضراتك المباشرة (مثل جدول الجامعة)
 const UNI_SESS={}
 ;['2026-10-04','2026-10-18','2026-11-01','2026-11-15'].forEach(d=>UNI_SESS[d]=[['19:15','19:45'],['20:00','20:30'],['20:45','21:15']])
 ;['2026-10-05','2026-10-19','2026-11-02','2026-11-16'].forEach(d=>UNI_SESS[d]=[['18:30','19:00'],['19:15','19:45']])
 
-
-/* ---------- الإعدادات (خاصة باليومية) ---------- */
 const KEY='plan_real_v1'
 const DEF={buf:10,travel:30,ret:30,prayLen:25,gymWin:['11:30','16:00'],techN:2,techLen:90,uniLen:90,adhkar:true,cook:true,fin:true,custom:[],icsPrayers:false,gcal:{cid:'',on:false,calId:''},sv:1}
 const mergeSettings=o=>Object.assign(clone(DEF),o||{})
@@ -453,7 +429,6 @@ const demoOn=false
 const ovrRec=date=>REAL.ovr.find(o=>o.id===date)
 function ovrEdit(date,fn){let r=ovrRec(date);if(!r){r={id:date,date,o:{},adhoc:[],pins:[]};REAL.ovr.push(r)}if(!r.o)r.o={};if(!r.adhoc)r.adhoc=[];if(!r.pins)r.pins=[];fn(r);persist()}
 
-/* ---------- قراءات من الأقسام ---------- */
 const LIFE=()=>Object.assign({bed:'00:30',fajr:'04:40',wake:'07:00',workS:'16:00',workE:'24:00',off:1,gymS:'14:00',gymM:105,work:true},RS().life||{})
 const DEF_SLOTS=[{id:'s1',k:'hifz',days:[0,1,2,3,4,5,6],t:'08:00',dur:30},{id:'s2',k:'read',days:[0,1,2,3,4,5,6],t:'09:00',dur:35},{id:'s3',k:'rev',days:[0,1,2,3,4,5,6],t:'00:05',dur:15}]
 const FIT_NAMES=['علوي A','سفلي A','علوي B','سفلي B']
@@ -464,13 +439,12 @@ function fasting(date){
   const r=X.rel.day&&X.rel.day.id===date?X.rel.day:null,st=r&&r.fs
   return st==='p'||st==='f'||(hijri(date).m===9&&st!=='n')
 }
-function tripIdx(date){ // رحلة تسوق اليوم؟ (حسب إعدادات الغذاء)
+function tripIdx(date){
   const n=NS(),dow=n.shopDow!=null?n.shopDow:1,cs=addDays(date,-((dowOf(date)-dow+7)%7)),k=Math.max(1,Math.min(3,n.trips||2)),g=Math.max(2,Math.min(4,n.tripGap||3))
   const offs=k===1?[0]:k===2?[0,g]:[0,g,Math.min(6,g*2)],off=between(cs,date)
   return offs.indexOf(off)
 }
-const techFocus=()=>{const f=(X.tech.settings&&X.tech.settings.focus)||null,n=f&&X.tech.nodes.find(x=>x.id===f);return n||null}
-let SIM={}   // محاكاة: وش اخترنا لأيام قدّام عشان ما نكرر نفس المهارة كل يوم
+let SIM={}
 function techImp(id){
   const nodes=X.tech.nodes,seen=new Set();let sc=0
   const walk=i=>{nodes.filter(n=>(n.deps||[]).includes(i)).forEach(p=>{if(seen.has(p.id))return;seen.add(p.id);if(p.k==='project')sc+=4-(p.prio||2);else{sc+=0.3;walk(p.id)}})}
@@ -500,17 +474,14 @@ function shopLate(){
   return null
 }
 const sunanBits={fajr:[0],dhuhr:[1,2,3],maghrib:[4],isha:[5]}
-const PRL={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'}
 const SECS={deen:{c:'#e9c46a',n:'الدين'},fitness:{c:'#ff8c5a',n:'التمارين'},nutrition:{c:'#b4e04a',n:'الغذاء'},tech:{c:'#5ec8ff',n:'التقنية'},index:{c:'#c4a8ff',n:'الجامعة'},finance:{c:'#2fd8a4',n:'المالية'}}
 
-/* ---------- بناء بلوكات اليوم ---------- */
 function genBlocks(date,O){
   O=O||{}
   const L=LIFE(),dow=dowOf(date),pt=prayerTimes(date),P=PS(),B=[],fri=dow===5,isT=date===todayStr()
   const wake=hm2m(L.wake),fast=fasting(date),R=RS(),slots=R.slots||DEF_SLOTS,qz=R.qiyam||{min:3},al=R.alerts||{}
   const add=b=>{b.buf=b.buf==null?P.buf:b.buf;if(/^(meal:|adh)/.test(b.key))b.ignoreSoft=true;B.push(b)}
   const rd=isT&&X.rel.day&&X.rel.day.id===date?X.rel.day:null,sn=rd?rd.sn|0:0
-  // --- الصلوات (ثابتة) ---
   const pl=P.prayLen
   ;['fajr','dhuhr','asr','maghrib','isha'].forEach(k=>{
     let s=Math.round(pt[k]);if(k==='fajr')s=Math.max(s,hm2m(L.fajr))
@@ -519,7 +490,6 @@ function genBlocks(date,O){
     add({key:'pr:'+k,sec:'deen',ic:'🕌',t:'صلاة '+nm,det,link:'deen.html#worship-sunan',s,d:pl,fixed:true,buf:5,pray:true,
       auto:()=>{const bt=sunanBits[k];return bt?bt.every(b=>sn&(1<<b)):false}})
   })
-  // --- مواعيد القرآن ---
   slots.filter(x=>x.days.includes(dow)).forEach(x=>{
     const t=hm2m(x.t),tail=t<180,K={read:['📖','ورد القراءة'],hifz:['🧠','الحفظ'],rev:['🔁','المراجعة']}[x.k]
     add({key:'qs:'+x.id,sec:'deen',ic:K[0],t:K[1],det:'من «الدين ← القرآن»: يوريك من وين لوين',link:'deen.html#quran',s:t+(tail?1440:0),d:x.dur,fixed:true,tail,
@@ -530,22 +500,19 @@ function genBlocks(date,O){
     add({key:'adhm',sec:'deen',ic:'🌅',t:'أذكار الصباح',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,win:[[wake+10,wake+150]],fb:[[wake+5,wake+300]],prio:4,buf:5,auto:()=>rd&&rd.am?['ikhlas','falaq','nas'].every(k=>(rd.am[k]||0)>=3):false})
     add({key:'adhe',sec:'deen',ic:'🌇',t:'أذكار المساء',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,win:[[Math.round(pt.asr)+30,Math.round(pt.maghrib)-12]],fb:[[Math.round(pt.asr)+20,Math.round(pt.maghrib)+45]],prio:4,buf:5,auto:()=>rd&&rd.pm?['ikhlas','falaq','nas'].every(k=>(rd.pm[k]||0)>=3):false})
   }
-  // --- الدوام ---
   if(L.work!==false&&dow!==L.off){const ws=hm2m(L.workS),we=L.workE==='24:00'?1440:hm2m(L.workE);add({key:'work',sec:null,ic:'💼',t:'الدوام',det:'',s:ws,d:Math.max(30,we-ws),fixed:true,buf:0,soft:true})}
-  // --- الجامعة: محاضرات بدقائقها + مذاكرة ---
   ;(UNI_SESS[date]||[]).forEach(([a,b],i)=>add({key:'lec:'+i,sec:'index',ic:'🎓',t:'محاضرة مباشرة',det:'حسب جدول الجامعة',link:'index.html',s:hm2m(a),d:hm2m(b)-hm2m(a),fixed:true,buf:5}))
   add({key:'uni',sec:'index',ic:'📚',t:'مذاكرة الجامعة',det:'من «الجامعة»: أقرب فصل ما خلصته',link:'index.html',s:0,d:P.uniLen,win:[W('09:30','12:30'),W('16:30','20:00')],prio:5})
-  // --- التمرين: الطريق + الجلسة + الرجوع ---
+
   let di=fitDays().indexOf(dow),catchup=false
   if(di<0&&!fast&&isT){const m=missedTrain();if(m!=null){di=m;catchup=true}}
   if(di>=0){
     const gm=L.gymM||105,A=P.travel+gm,nm=FIT_NAMES[di]||'تمرين'
-    const win=fast?[[Math.round(pt.maghrib)+40,Math.round(pt.maghrib)+160]]:[W(P.gymWin[0],P.gymWin[1])]
-    const lim=(L.work!==false&&dow!==L.off)?{latestEnd:hm2m(L.workS)-P.ret-20}:null
+    const win=fast?[[Math.round(pt.maghrib)+40,Math.round(pt.maghrib)+160]]:[W(P.gymWin[0],P.gymWin[1]),[wake+60,1320]]
+    const lim=(L.work!==false&&dow!==L.off)?{latestEnd:hm2m(L.workS)-P.ret-10}:null
     add({key:'gymA',sec:'fitness',ic:'🏋️',t:(catchup?'تمرين تعويضي: ':'تمرين: ')+nm,det:(catchup?'فاتك التمرين: عوّضه اليوم · ':'')+'الطريق '+P.travel+' د + الجلسة '+gm+' د'+(fast?' · بعد الإفطار':''),link:'fitness.html',s:0,d:A,win,prio:1,lim,auto:()=>X.fit.log.length>0})
     add({key:'gymB',sec:'fitness',ic:'🚿',t:'رجوع واستحمام',det:'بعد التمرين: وجبة بروتين',link:'fitness.html',s:0,d:P.ret,after:'gymA',prio:2,auto:()=>X.fit.log.length>0})
   }
-  // --- الوجبات (وتتغير يوم الصيام) ---
   const nl=m=>isT?X.nut.log.some(l=>l.meal===m):false
   if(fast){
     add({key:'meal:الفطور',sec:'nutrition',ic:'🌙',t:'السحور',det:'قبل الفجر: بروتين ونشويات بطيئة. يخلص قبل الأذان',link:'nutrition.html',s:Math.round(pt.fajr)-45,d:20,fixed:true,auto:()=>nl('الفطور')})
@@ -557,30 +524,25 @@ function genBlocks(date,O){
     if(di>=0)add({key:'meal:سناك',sec:'nutrition',ic:'🥤',t:'وجبة بعد التمرين',det:'بروتين + نشويات',link:'nutrition.html',s:0,d:20,after:'gymB',prio:4,auto:()=>nl('سناك')})
     add({key:'meal:العشاء',sec:'nutrition',ic:'🍽️',t:'العشاء',det:'من «الغذاء ← اليوم»',link:'nutrition.html',s:0,d:35,win:[W('18:30','21:30'),W('17:30','22:30')],fb:[W('17:00','23:00')],prio:4,auto:()=>nl('العشاء')})
   }
-  // --- التسوق والطبخ ---
   const tj=tripIdx(date)
   if(tj>=0){
     add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق: رحلة '+(tj+1),det:'من «الغذاء ← التسوق»',link:'nutrition.html#shop',s:0,d:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})
     if(P.cook&&tj<=1)add({key:'cook',sec:'nutrition',ic:'🍳',t:'تحضير وطبخ',det:'اطبخ وقسّم الأكياس',link:'nutrition.html',s:0,d:45,win:[W('17:00','19:30'),W('14:00','17:00')],prio:5})
   }
-
   if(tj<0&&isT){const late=shopLate();if(late)add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق (متأخر من '+DAYS[dowOf(late)]+')',det:'فاتتك رحلة التسوق',link:'nutrition.html#shop',s:0,d:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})}
-  // --- التقنية ---
+
   const nT=Math.max(0,Math.min(3,P.techN)),picks=nT?techPicks(date,nT):[],tmN={};X.tech.sess.forEach(q=>{tmN[q.node]=(tmN[q.node]||0)+(q.min||0)})
   for(let i=0;i<nT;i++){
     let pk=picks[i]||picks[0]||null;const ovn=(O['tech:'+i]||{}).node
     if(ovn){const nn=X.tech.nodes.find(q=>q.id===ovn);if(nn)pk={x:nn,never:false,stale:0,swap:true}}
     const nd=pk?pk.x:null,cp=nd&&nd.cps?nd.cps.find(c=>!c.d):null,why=!pk?'':pk.swap?'اخترته أنت':pk.never?'ما أخذته من قبل':'آخر مرة قبل '+pk.stale+' يوم'
-    add({key:'tech:'+i,sec:'tech',ic:'🛠️',t:'تقنية'+(nd?': '+nd.t:''),det:nd?why+(cp?' · ابدأ بـ: '+cp.t:''):'اختر تركيزك من «التقنية»',link:nd?'tech.html#node-'+nd.id:'tech.html',node:nd?nd.id:null,s:0,d:P.techLen,win:[W('10:00','13:00'),W('16:00','19:30')],prio:5,auto:()=>Object.values(tmN).reduce((a,x)=>a+x,0)>=(i+1)*P.techLen*0.6})
+    add({key:'tech:'+i,sec:'tech',ic:'🛠️',t:'تقنية'+(nd?': '+nd.t:''),det:nd?why+(cp?' · ابدأ بـ: '+cp.t:''):'اختر تركيزك من «التقنية»',link:nd?'tech.html#node-'+nd.id:'tech.html',node:nd?nd.id:null,s:0,d:P.techLen,win:[W('09:00','13:30'),W('15:00','21:30')],prio:5,auto:()=>Object.values(tmN).reduce((a,x)=>a+x,0)>=(i+1)*P.techLen*0.6})
   }
-  // --- بلوكاتك الدائمة ---
   ;(P.custom||[]).forEach(c=>{if(c.days&&c.days.length&&!c.days.includes(dow))return;add({key:'cu:'+c.id,sec:null,ic:c.ic||'⭐',t:c.t,det:c.det||'',s:0,d:c.d,win:[W(c.a,c.z)],fb:[W(c.a,'23:30')],prio:6})})
-  // --- المالية ---
   if(P.fin)add({key:'fin',sec:'finance',ic:'💰',t:'سجّل مصروفاتك',det:'5–10 دقايق',link:'finance.html',s:0,d:10,win:[W('20:30','22:30')],fb:[W('17:00','23:30')],prio:8,auto:()=>X.fin.tx.length>0})
   return B
 }
 
-/* ---------- التوزيع: ثابت أول، والمرن يدخل الفراغات مع مساحات أمان ---------- */
 function planDay(date){
   const L=LIFE(),wake=hm2m(L.wake),bed=hm2m(L.bed),bedAbs=bed<wake?bed+1440:bed,rec=ovrRec(date)||{o:{},adhoc:[]},O=rec.o||{}
   const doneMap=planDoneMap(),all=[]
@@ -592,8 +554,8 @@ function planDay(date){
     if(doneMap[date+':'+b.key])b.mdone=true
     all.push(b)
   })
-  const PINW={tech:[W('10:00','13:00'),W('16:00','19:30')],uni:[W('09:30','12:30'),W('16:30','20:00')],fin:[W('20:30','22:30')],cook:[W('17:00','19:30')],shop:[W('10:00','13:30'),W('16:00','19:00')],cu:[W('10:00','21:00')]}
-  ;(rec.pins||[]).forEach(pn=>{const o=O['pin:'+pn.id]||{};if(o.skip)return;const b={key:'pin:'+pn.id,kind:pn.kind,sec:pn.sec,ic:pn.ic,t:pn.t,det:(pn.det||'')+' · منقول',link:pn.link,node:pn.node,s:0,d:o.dur||pn.d,win:PINW[pn.kind]||PINW.tech,fb:[[wake+60,bedAbs-pn.d-90]],prio:4,buf:PS().buf,pinned:true};if(o.start!=null){b.s=o.start;b.fixed=true;b.manual=true}if(o.done!==undefined)b.force=o.done;all.push(b)})
+  const PINW={tech:[W('09:00','13:30'),W('15:00','21:30')],uni:[W('09:30','12:30'),W('16:30','20:00')],fin:[W('20:30','22:30')],cook:[W('17:00','19:30')],shop:[W('10:00','13:30'),W('16:00','19:00')],cu:[W('10:00','21:00')]}
+  ;(rec.pins||[]).forEach(pn=>{const o=O['pin:'+pn.id]||{};if(o.skip)return;const b={key:'pin:'+pn.id,kind:pn.kind,sec:pn.sec,ic:pn.ic,t:pn.t,det:(pn.det||'')+' · منقول',link:pn.link,node:pn.node,s:0,d:o.dur||pn.d,win:PINW[pn.kind]||PINW.tech,fb:[[wake+60,bedAbs-pn.d-60]],prio:4,buf:PS().buf,pinned:true};if(o.start!=null){b.s=o.start;b.fixed=true;b.manual=true}if(o.done!==undefined)b.force=o.done;all.push(b)})
   ;(rec.adhoc||[]).forEach(a=>all.push({key:'ad:'+a.id,sec:null,ic:a.ic||'⚡',t:a.t,det:a.det||'',s:a.s,d:a.d,fixed:true,adhoc:true,buf:5,force:O['ad:'+a.id]?O['ad:'+a.id].done:undefined}))
   const placed=[{s:-200,d:wake+200,sleep:true,buf:0},{s:bedAbs,d:300,sleep:true,buf:0}]
   all.filter(b=>b.fixed).forEach(b=>placed.push(b))
@@ -601,19 +563,26 @@ function planDay(date){
   const fits=(s,d,buf,b)=>placed.every(p=>(p.soft&&b&&b.ignoreSoft)||!(s<p.s+p.d+Math.max(buf,bufOf(p))&&s+d+Math.max(buf,bufOf(p))>p.s))
   const flex=all.filter(b=>!b.fixed).sort((a,b)=>(a.prio||9)-(b.prio||9))
   const unplaced=[]
-  const tryPlace=(b,wins)=>{
+  const tryPlace=(b,wins,bufOverride)=>{
     for(const [a,z] of wins){for(let t=a;t<=z;t+=5){
       if(b.lim&&b.lim.latestEnd!=null&&t+b.d>b.lim.latestEnd)continue
       if(b.minS!=null&&t<b.minS)continue
-      if(fits(t,b.d,b.buf,b))return t}}
+      if(fits(t,b.d,bufOverride!=null?bufOverride:b.buf,b))return t}}
     return null
   }
   const byKey=k=>all.find(x=>x.key===k)
   flex.forEach(b=>{
     let wins=b.win||[]
-    if(b.after){const A=byKey(b.after);if(!A||A.s==null||!A.placed&&!A.fixed){b.dropped=true;return};const e=A.s+A.d;wins=[[e,e+150]]}
+    if(b.after){const A=byKey(b.after);if(!A||A.s==null||!A.placed&&!A.fixed){b.dropped=true;return};const e=A.s+A.d;wins=[[e,e+180]]}
     let t=wins.length?tryPlace(b,wins):null
-    if(t==null&&!b.after){t=tryPlace(b,b.fb||[[wake+60,bedAbs-b.d-90]]);if(t!=null)b.moved=true}   // خارج وقته المفضّل
+    if(t==null&&!b.after){t=tryPlace(b,b.fb||[[wake+30,bedAbs-b.d-45]]);if(t!=null)b.moved=true}
+    // محاولة ثانية ببفر مخفف (5 دقايق ثم 0) حتى لا يُرفض التمرين أو التقنية مع وجود مساحة كافية
+    if(t==null&&!b.after){
+      for(const bf of [5,0]){
+        t=tryPlace(b,[[wake+30,bedAbs-b.d-20]],bf)
+        if(t!=null){b.moved=true;break}
+      }
+    }
     if(t==null){b.unplaced=true;unplaced.push(b);return}
     b.s=t;b.placed=true;placed.push(b)
   })
@@ -627,15 +596,14 @@ function planDay(date){
 function planDoneMap(){try{return JSON.parse(localStorage.getItem('plan_done')||'{}')}catch(e){return{}}}
 const absMs=(date,min)=>{const [y,m,d]=P3(date);return new Date(y,m-1,d,0,0,0).getTime()+min*60000}
 function freeWindows(plan,fromMin){
-  const bs=plan.blocks.filter(b=>!b.sleepMark&&!(b.soft&&false)).map(b=>[b.s,b.s+b.d]).sort((a,b)=>a[0]-b[0]),out=[]
+  const bs=plan.blocks.filter(b=>!b.sleepMark).map(b=>[b.s,b.s+b.d]).sort((a,b)=>a[0]-b[0]),out=[]
   let cur=Math.max(fromMin,plan.wake)
   bs.forEach(([a,z])=>{if(a>cur){const g=a-cur;if(g>=20&&cur<plan.bedAbs)out.push({s:cur,e:Math.min(a,plan.bedAbs),d:Math.min(a,plan.bedAbs)-cur})}cur=Math.max(cur,z)})
   if(cur<plan.bedAbs-20)out.push({s:cur,e:plan.bedAbs,d:plan.bedAbs-cur})
   return out
 }
 
-/* ---------- حالة المثلثات (يقرأها شريط التنقل بكل الصفحات) ---------- */
-let PLAN={}   // خطة كل يوم
+let PLAN={}
 function recompute(){
   const t=todayStr()
   SIM={};PLAN={};[t,addDays(t,1),addDays(t,2)].forEach(d=>{PLAN[d]=planDay(d)})
@@ -648,12 +616,10 @@ function writeState(){
   try{localStorage.setItem('plan_state',JSON.stringify({ts:Date.now(),date:t,items}))}catch(e){}
 }
 
-/* ---------- العرض ---------- */
 const ICONS={now:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',day:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',free:'<path d="M5 12h14M5 7h14M5 17h9"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'}
 const TABS=[['now','الحين'],['day','الجدول'],['free','الفراغ'],['set','الإعدادات']]
 const ui={tab:'now',day:0}
 const ds=()=>addDays(todayStr(),ui.day)
-const tm12=m=>{m=Math.round(m);const x=((m%1440)+1440)%1440;return t12(m2hm(x))+(m>=1440?' (بعد منتصف الليل)':'')}
 const tmS=m=>t12(m2hm(((Math.round(m)%1440)+1440)%1440))
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?h+' س'+(m%60?' '+m%60+' د':''):m+' د'}
 const col=b=>b.sec?SECS[b.sec].c:(b.adhoc?'#ff7a6e':'#6f6b93')
@@ -676,21 +642,21 @@ function viewNow(){
      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">${cur.link?`<a class="btn pri" href="${cur.link}" style="text-decoration:none;flex:1;text-align:center">افتح ${cur.sec?SECS[cur.sec].n:''}</a>`:''}<button class="btn" data-act="done" data-id="${cur.key}">${cur.done?'↩ مو تم':'✓ تم'}</button><button class="btn" data-act="shift" data-id="${cur.key}|15">+15 د</button></div></div>`
   }else{
     const f=nxt[0]
-    hero=`<div class="card hero"><div class="lbl">الحين</div><div class="big2" style="font-size:26px">☕ فراغ</div><div class="hero-sub">${f?`للساعة <b>${tmS(f.s)}</b> (باقي <b>${dur(f.s-now)}</b>) ${work?'· وأنت بالدوام':''}`:'خلصت جدول اليوم 👌'}</div>${f&&f.s-now>=25?`<div class="note" style="margin:10px 0 0">تقدر تاخذ وقت لشي طارئ: اضغط «+ طارئ».</div>`:''}</div>`
+    hero=`<div class="card hero"><div class="lbl">الحين</div><div class="big2" style="font-size:26px">☕ فراغ</div><div class="hero-sub">${f?`للساعة <b>${tmS(f.s)}</b> (باقي <b>${dur(f.s-now)}</b>) ${work?'· وأنت بالدوام':''}`:'خلصت جدول اليوم 👌'}</div>${f&&f.s-now>=25?`<div class="note" style="margin:10px 0 0">تقدر تاخذ وقت لشي طارئ: اضغط «+ بلوك».</div>`:''}</div>`
   }
   const nx=nxt[0],four=nxt.filter(b=>b.s<=now+240&&b!==nx)
   const nextCard=nx?`<div class="card" style="margin-bottom:14px"><h3>بعدين <span class="tag">بعد ${dur(nx.s-now)}</span></h3>${blockRow(nx,t,now)}</div>`:''
-  const un=P.unplaced.length?`<div class="card" style="margin-bottom:14px;border-color:rgba(255,122,110,.45)"><h3>⚠ ما لقيت لها وقت اليوم</h3>${P.unplaced.map(b=>`<div class="row" style="padding:8px 0"><div class="mid"><div class="t" style="font-size:14px">${b.ic} ${esc(b.t)}</div><div class="s">${dur(b.d)} · وسّع جدولك أو أجّلها بكرة</div></div><button class="btn sm" data-act="skip" data-id="${b.key}">تخطّى اليوم</button></div>`).join('')}</div>`:''
+  const un=P.unplaced.length?`<div class="card" style="margin-bottom:14px;border-color:rgba(255,122,110,.45)"><h3>⚠ ما لقيت لها وقت اليوم</h3>${P.unplaced.map(b=>`<div class="row" style="padding:8px 0;gap:6px;flex-wrap:wrap"><div class="mid"><div class="t" style="font-size:14px">${b.ic} ${esc(b.t)}</div><div class="s">${dur(b.d)}</div></div><button class="btn sm pri" data-act="forceSlot" data-id="${b.key}">نزّله بأقرب وقت</button><button class="btn sm" data-act="mvUnp" data-id="${b.key}|1">لبكرة</button><button class="btn sm" data-act="skip" data-id="${b.key}">تخطّى</button></div>`).join('')}</div>`:''
   return `<div class="top2"><div class="hijri" style="white-space:nowrap">${tmS(now)}</div><div class="faint">${DAYS[dowOf(t)]} ${fmtD(t)} · ${hStr(t)}</div></div>${hero}${nextCard}
   <div class="card" style="margin-bottom:14px"><h3>وبعده خلال 4 ساعات</h3>${four.length?four.map(b=>blockRow(b,t,now)).join(''):'<div class="empty" style="padding:12px">ما فيه شي ثاني بالأربع ساعات الجاية.</div>'}</div>${un}
-  <button class="btn pri" style="width:100%" data-act="adhoc">⚡ جاني شي طارئ؟ نزّله كبلوك</button>`
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" style="flex:1" data-act="adhoc">⚡ إضافة بلوك / طارئ</button><button class="btn gold" data-act="calSend">📅 أرسل للرزنامة</button></div>`
 }
 function viewDay(){
   const d=ds(),P=PLAN[d];if(!P)return ''
   const now=d===todayStr()?nowM():-1
   const chips=[0,1,2].map(i=>`<button type="button" class="${ui.day===i?'on':''}" data-act="day" data-id="${i}">${i===0?'اليوم':i===1?'بكرة':DAYS[dowOf(addDays(todayStr(),2))]}</button>`).join('')
   const legend=Object.entries(SECS).map(([k,v])=>`<span class="plg"><i style="background:${v.c}"></i>${v.n}</span>`).join('')
-  return `<div class="sec-h"><h2>الجدول</h2><div style="display:flex;gap:6px"><button class="btn sm" data-act="copyDay">📋</button><button class="btn sm gold" data-act="adhoc">+ طارئ</button></div></div><div class="seg" style="margin-bottom:12px">${chips}</div>
+  return `<div class="sec-h"><h2>الجدول</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-act="calSend">📅 رزنامة</button><button class="btn sm" data-act="copyDay">📋</button><button class="btn sm gold" data-act="adhoc">+ بلوك</button></div></div><div class="seg" style="margin-bottom:12px">${chips}</div>
    <div class="note" style="margin:0 0 10px">${DAYS[dowOf(d)]} ${fmtD(d)} · ${hStr(d)} · النوم ${tmS(P.bedAbs)} · القيام ${tmS(P.wake)}</div>
    <div class="plegend">${legend}<span class="plg"><i style="background:#ff7a6e"></i>طارئ</span></div>
    <div class="ptl">${P.blocks.map(b=>blockRow(b,d,now)).join('')}</div>`
@@ -701,18 +667,18 @@ function viewFree(){
   return `<div class="sec-h"><h2>الفراغ</h2></div>
    <div class="note" style="margin:0 0 12px">هذي الفراغات الفعلية اليوم بعد ما حسبت كل الأقسام مع مساحات الأمان (${PS().buf} دقايق بين البلوكات). اضغط أي فراغ تنزّل فيه شي.</div>
    <div class="card" style="margin-bottom:14px"><h3>أقدر آخذ وقت؟</h3><div style="display:flex;gap:8px;align-items:center"><input class="inp" inputmode="numeric" id="qm" placeholder="كم دقيقة؟" value="${q||''}" style="direction:ltr;text-align:end"><button class="btn pri" data-act="qfree">شوف</button></div>
-   ${q?(()=>{const w=F.find(x=>x.d>=q);return w?`<div class="obs pos" style="margin-top:10px">✓ أقرب وقت: <b>${tmS(w.s)}</b> (فراغ ${dur(w.d)}) بدون ما تحرّك شي.</div>`:`<div class="obs" style="margin-top:10px">ما فيه فراغ ${q} دقيقة بدون تحريك. نزّلها كطارئ والباقي ينزاح (الجدول يعيد الترتيب لحاله).</div>`})():''}</div>
+   ${q?(()=>{const w=F.find(x=>x.d>=q);return w?`<div class="obs pos" style="margin-top:10px">✓ أقرب وقت: <b>${tmS(w.s)}</b> (فراغ ${dur(w.d)}) بدون ما تحرّك شي.</div>`:`<div class="obs" style="margin-top:10px">ما فيه فراغ ${q} دقيقة بدون تحريك. نزّلها كبلوك والباقي ينزاح لحاله.</div>`})():''}</div>
    <div class="card"><h3>فراغات اليوم (${F.length})</h3>${F.length?F.map(w=>`<div class="row" style="padding:10px 0"><div class="mid"><div class="t num">${tmS(w.s)} → ${tmS(w.e)}</div><div class="s">فراغ ${dur(w.d)}</div></div><button class="btn sm" data-act="adhoc" data-id="${w.s}">نزّل شي</button></div>`).join(''):'<div class="empty" style="padding:12px">ما فيه فراغات ≥ 20 دقيقة. يومك مليان.</div>'}</div>`
 }
 function viewSet(){
   const P=PS(),L=LIFE(),got=X.got,src=[['rel_meta','الدين'],['fit_meta','التمارين'],['nut_meta','الغذاء'],['tech_meta','التقنية']].map(([k,n])=>`<span class="tag ${got[k]?'ok':''}">${got[k]?'✓':'…'} ${n}</span>`).join(' ')
   return `<div class="sec-h"><h2>الإعدادات</h2></div>
    <div class="card" style="margin-bottom:14px"><h3>مصادر البيانات</h3><div class="note" style="margin:0 0 8px">اليومية تقرأ (قراءة فقط) من أقسامك، وما تغيّر فيها شي:</div>${src}</div>
-   <div class="card" style="margin-bottom:14px"><h3>كيف تشتغل؟</h3><div class="note" style="margin:0;line-height:1.9"><b style="color:var(--text)">ثابت:</b> الصلوات، مواعيد القرآن، المحاضرات، الدوام، الوتر، والطوارئ اللي تضيفها. <b style="color:var(--text)">مرن:</b> التمرين (مع الطريق)، الوجبات، التسوق، التقنية، المذاكرة، المالية: تدخل بالفراغات حسب أوقاتها المفضّلة، مع مساحة ${P.buf} دقايق بينها. جاك شي؟ نزّله كطارئ والمرن ينزاح لحاله.</div></div>
+   <div class="card" style="margin-bottom:14px"><h3>كيف تشتغل؟</h3><div class="note" style="margin:0;line-height:1.9"><b style="color:var(--text)">ثابت:</b> الصلوات، مواعيد القرآن، المحاضرات، الدوام، الوتر، والبلوكات اللي تضيفها. <b style="color:var(--text)">مرن:</b> التمرين (مع الطريق)، الوجبات، التسوق، التقنية، المذاكرة، المالية: تدخل بالفراغات حسب أوقاتها المفضّلة، مع مساحة ${P.buf} دقايق بينها. جاك شي؟ نزّله كبلوك والمرن ينزاح لحاله.</div></div>
    <div class="card" style="margin-bottom:14px"><h3>إعداداتك <button class="btn sm" data-act="setEdit">تعديل</button></h3><div class="note" style="margin:0;line-height:1.9">مساحة بين البلوكات <b>${P.buf}</b> د · الطريق للجيم <b>${P.travel}</b> د · الرجوع والاستحمام <b>${P.ret}</b> د · وقت الصلاة <b>${P.prayLen}</b> د<br>نافذة التمرين المفضّلة <b>${tmS(hm2m(P.gymWin[0]))} → ${tmS(hm2m(P.gymWin[1]))}</b> · التقنية <b>${P.techN}×${P.techLen}</b> د · المذاكرة <b>${P.uniLen}</b> د</div></div>
    <div class="card" style="margin-bottom:14px"><h3>بلوكاتي الدائمة <button class="btn sm" data-act="custAdd">+ بلوك</button></h3>${(P.custom||[]).length?(P.custom||[]).map(c=>`<div class="row" style="padding:9px 0"><div class="mid"><div class="t" style="font-size:14px">${c.ic} ${esc(c.t)}</div><div class="s">${c.d} د · ${c.a}–${c.z} · ${c.days.length===7?'كل يوم':c.days.length===5?'الأحد–الخميس':'الجمعة والسبت'}</div></div><button class="btn sm" data-act="custEdit" data-id="${c.id}">تعديل</button></div>`).join(''):'<div class="note" style="margin:0">ما عندك بلوكات دائمة. أضف شي تبغاه يتكرر (قراءة كتاب، مشي…).</div>'}</div>
    <div class="card" style="margin-bottom:14px"><h3>جوجل كالندر: رفع تلقائي <span class="tag ${gcCfg().on&&gcCfg().cid?(GC.err?'warn':'ok'):''}">${gcCfg().on&&gcCfg().cid?(GC.err?'مشكلة':'شغّال'):'مطفي'}</span></h3>
-    <div class="note" style="margin:0 0 8px;line-height:1.9">اتجاه واحد: اليومية تنشئ تقويماً باسم «اليومية» وتحدّثه لحاله لما يتغيّر جدولك (طارئ، نقل، تخطّي…) لـ3 أيام. <b style="color:var(--text)">التحديث يصير والصفحة مفتوحة</b>، والأحداث والتنبيهات تبقى بجوجل حتى لو قفلتها.</div>
+    <div class="note" style="margin:0 0 8px;line-height:1.9">اتجاه واحد: اليومية تنشئ تقويماً باسم «اليومية» وتحدّثه لحاله لما يتغيّر جدولك لـ3 أيام. <b style="color:var(--text)">التحديث يصير والصفحة مفتوحة</b>، والأحداث والتنبيهات تبقى بجوجل حتى لو قفلتها.</div>
     ${GC.err?`<div class="obs" style="margin:0 0 8px;border-color:rgba(255,122,110,.5)">⚠ ${esc(GC.err)}</div>`:''}${GC.last?`<div class="note" style="margin:0 0 8px">آخر مزامنة ${tmS((new Date(GC.last.at)).getHours()*60+(new Date(GC.last.at)).getMinutes())}: +${GC.last.ins} جديد · ${GC.last.upd} تحديث · ${GC.last.del} حذف (من ${GC.last.n})</div>`:''}
     <div style="display:flex;gap:8px;flex-wrap:wrap">${gcCfg().cid?`<button class="btn pri" data-act="gcConn">ربط جوجل</button><button class="btn" data-act="gcNow">زامن الحين</button>${gcCfg().on?'<button class="btn" data-act="gcOff">افصل</button>':'<button class="btn" data-act="gcOn">شغّل</button>'}<button class="btn" data-act="gcSet">غيّر Client ID</button>`:'<button class="btn pri" data-act="gcSet">ابدأ الربط</button>'}</div>
     <details style="margin-top:10px"><summary class="note" style="cursor:pointer">كيف أجيب Client ID؟ (10 دقايق، مرة وحدة)</summary><ol class="note" style="margin:8px 0 0;padding-inline-start:20px;line-height:2">
@@ -720,7 +686,7 @@ function viewSet(){
      <li><b>OAuth consent screen</b> (Google Auth Platform) ← External ← اسم التطبيق وإيميلك ← أضف إيميلك كـ<b>Test user</b>.</li>
      <li><b>Credentials ← Create credentials ← OAuth client ID</b> ← نوع <b>Web application</b> ← <b>Authorized JavaScript origins</b>: <b dir="ltr">https://yousef-alasmri.github.io</b></li>
      <li>انسخ الـ<b>Client ID</b> (ينتهي بـ apps.googleusercontent.com) والصقه بـ«ابدأ الربط».</li></ol></details></div>
-   <div class="card" style="margin-bottom:14px"><h3>تصدير لجوجل كالندر</h3><div class="note" style="margin:0 0 10px;line-height:1.9">اتجاه واحد: اليومية هي العقل، والكالندر للعرض والتنبيه. نزّل ملف 7 أيام (يتحدّث لو نزّلته من جديد)، أو انسخ جدول اليوم وأرسله لي بالمحادثة أرفعه لك.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="icsPlan">⬇ ملف 7 أيام (.ics)</button><button class="btn" data-act="copyDay">📋 انسخ جدول اليوم</button></div></div>
+   <div class="card" style="margin-bottom:14px"><h3>تصدير لجوجل كالندر</h3><div class="note" style="margin:0 0 10px;line-height:1.9">نزّل ملف 7 أيام أو انسخ جدول اليوم.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="icsPlan">⬇ ملف 7 أيام (.ics)</button><button class="btn" data-act="copyDay">📋 انسخ جدول اليوم</button></div></div>
    <div class="card"><h3>النوم والدوام والتمرين</h3><div class="note" style="margin:0 0 8px">تُقرأ من «الدين ← الجدول ← قيودي»: النوم ${tmS(hm2m(L.bed))} · القيام ${tmS(hm2m(L.wake))} · الدوام ${L.work===false?'<b>مو شغّال</b>':tmS(hm2m(L.workS))+'–'+(L.workE==='24:00'?'12 ص':tmS(hm2m(L.workE)))} · مدة التمرين ${L.gymM} د.</div><a class="btn" href="deen.html#sched" style="text-decoration:none">عدّلها من الدين</a></div>`
 }
 const bar=(pct,c='var(--emerald)')=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,pct))}%;background:${c}"></i></div>`
@@ -728,7 +694,7 @@ const VIEWS={now:viewNow,day:viewDay,free:viewFree,set:viewSet}
 function render(keepScroll=true){
   const y=window.scrollY
   const tb=TABS.map(([k,l])=>`<button class="tab ${ui.tab===k?'on':''}" data-act="tab" data-id="${k}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg><span>${l}</span></button>`)
-  const addBtn=`<button class="tab add" data-act="adhoc" aria-label="طارئ"><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>طارئ</span></button>`
+  const addBtn=`<button class="tab add" data-act="adhoc" aria-label="بلوك"><span class="plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>بلوك</span></button>`
   $('#tabs').innerHTML=tb.slice(0,2).join('')+addBtn+tb.slice(2).join('')
   $('#view').innerHTML=(VIEWS[ui.tab]||viewNow)()
   const b=$('#banner');b.classList.toggle('on',noStore);b.innerHTML=noStore?'⚠ <b>الحفظ غير متاح هنا</b>: افتح الصفحة من رابط موقعك.':''
@@ -754,7 +720,6 @@ function openForm({title,sub,fields,submit='حفظ',onSubmit}){
       if(f.type==='seg')h=`<div class="seg">${optsOf(f).map(o=>`<button type="button" data-f="${f.name}" data-v="${o.v}" class="${vals[f.name]===o.v?'on':''}">${o.l}</button>`).join('')}</div>`
       else if(f.type==='chips')h=`<div class="cats">${optsOf(f).map(o=>`<button type="button" class="cat ${vals[f.name]===o.v?'on':''}" data-f="${f.name}" data-v="${o.v}" style="${vals[f.name]===o.v?`border-color:${o.c};background:${o.c}26`:''}">${o.l}</button>`).join('')}</div>`
       else if(f.type==='select')h=`<select class="inp" data-f="${f.name}">${optsOf(f).map(o=>`<option value="${o.v}" ${vals[f.name]===o.v?'selected':''}>${o.l}</option>`).join('')}</select>`
-      else if(f.type==='money')h=`<input class="inp money" inputmode="decimal" autocomplete="off" data-f="${f.name}" value="${esc(vals[f.name])}" placeholder="0">`
       else if(f.type==='dec')h=`<input class="inp" inputmode="decimal" autocomplete="off" data-f="${f.name}" value="${esc(vals[f.name])}" placeholder="${esc(f.ph||'0')}" style="direction:ltr;text-align:end">`
       else h=`<input class="inp" type="${f.type||'text'}" autocomplete="off" data-f="${f.name}" value="${esc(vals[f.name])}" placeholder="${esc(f.ph||'')}">`
       return `<div class="fld"><label>${f.label}</label>${h}${f.hint?`<div class="faint" style="font-size:11px;margin-top:5px">${f.hint}</div>`:''}</div>`}).join('')}
@@ -777,17 +742,19 @@ function openForm({title,sub,fields,submit='حفظ',onSubmit}){
   }
   paint();if(dlg.open)dlg.close();dlg.showModal()
 }
-const done=m=>toast(demoOn?m+' (مؤقت — وضع المعاينة)':m)
-function askConfirm(msg,yes,label='حذف'){
-  const c=$('#cfm')
-  c.innerHTML=`<div class="dlg-t" style="font-size:17px;line-height:1.7">${msg}</div><div class="dlg-a"><button class="btn" id="cn">إلغاء</button><button class="btn" id="cy" style="background:linear-gradient(135deg,#ff8d82,#e2574c);color:#1b0503;border:none">${label}</button></div>`
-  $('#cn').onclick=()=>c.close();$('#cy').onclick=()=>{c.close();yes()}
-  if(c.open)c.close();c.showModal()
+
+const findBlock=(key,date)=>{
+  const P=PLAN[date||ds()]; if(!P)return null
+  return P.blocks.find(b=>b.key===key) || (P.unplaced||[]).find(b=>b.key===key) || null
 }
-
-
-/* ---------- نوافذ وأوامر ---------- */
-const findBlock=(key,date)=>{const P=PLAN[date||ds()];return P&&P.blocks.find(b=>b.key===key)}
+function forcePlaceNow(key){
+  const d=ds(), P=PLAN[d], b=findBlock(key,d); if(!P||!b)return
+  const busy=P.blocks.filter(x=>!x.sleepMark&&x.key!==key).map(x=>[x.s,x.s+x.d]).sort((a,b)=>a[0]-b[0])
+  let cur=Math.max(P.wake,nowM())
+  for(const [a,z] of busy){if(a-cur>=b.d)break;cur=Math.max(cur,z)}
+  ovrEdit(d,r=>{r.o[key]=Object.assign(r.o[key]||{}, {skip:false,start:cur})})
+  toast('نزلته الساعة '+tmS(cur)+' ✓')
+}
 function blockDialog(key){
   const d=$('#pf'),date=ds(),b=findBlock(key,date);if(!b||b.sleepMark)return
   const sec=b.sec?SECS[b.sec]:null,isFix=b.fixed&&!b.manual&&!b.adhoc&&!b.pinned
@@ -800,7 +767,7 @@ function blockDialog(key){
     <button class="btn" data-act="done" data-id="${b.key}">${b.done?'↩ مو تم':'✓ تم'}</button>
     ${b.adhoc?`<button class="btn" data-act="adDel" data-id="${b.key}">احذف</button>`:`<button class="btn" data-act="skip" data-id="${b.key}">تخطّى اليوم</button>`}
    </div>
-   ${!isFix?`<div class="note" style="margin:12px 0 6px">الوقت والمدة:</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="shift" data-id="${b.key}|-30">−30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|15">+15 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|30">+30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|60">+ساعة</button><button class="btn sm" data-act="moveTo" data-id="${b.key}">وقت محدد…</button><button class="btn sm" data-act="dur" data-id="${b.key}">المدة (${b.d} د)…</button>${b.manual?`<button class="btn sm" data-act="auto" data-id="${b.key}">رجّعه تلقائي</button>`:''}</div>`:`<div class="note" style="margin:12px 0 0">هذا موعد ثابت (صلاة/قرآن/محاضرة…). ما ينحرّك، وغيره هو اللي يتحرّك حواليه.</div>`}
+   ${!isFix?`<div class="note" style="margin:12px 0 6px">الوقت والمدة:</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="shift" data-id="${b.key}|-30">−30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|15">+15 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|30">+30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|60">+ساعة</button><button class="btn sm" data-act="moveTo" data-id="${b.key}">وقت محدد…</button><button class="btn sm" data-act="dur" data-id="${b.key}">المدة (${b.d} د)…</button>${b.manual?`<button class="btn sm" data-act="auto" data-id="${b.key}">رجّعه تلقائي</button>`:''}</div>`:`<div class="note" style="margin:12px 0 0">هذا موعد ثابت. ما ينحرّك، وغيره هو اللي يتحرّك حواليه.</div>`}
    ${mv?`<div class="note" style="margin:12px 0 6px">ما قدرت اليوم؟ انقله:</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="mv" data-id="${b.key}|1">لبكرة</button><button class="btn sm" data-act="mv" data-id="${b.key}|2">لبعد بكرة</button><button class="btn sm" data-act="mvPick" data-id="${b.key}">يوم ثاني…</button></div>`:''}
    ${tech?`<div class="note" style="margin:12px 0 6px">الموضوع:</div><button class="btn sm" data-act="swap" data-id="${b.key}">بدّل الموضوع…</button>`:''}
    <div class="dlg-foot"><div class="dlg-a"><button class="btn pri" id="bdX">تمام</button></div></div>`
@@ -821,7 +788,6 @@ function formDur(key){
    ovrEdit(ds(),r=>{if(b.adhoc){const a=r.adhoc.find(x=>'ad:'+x.id===key);if(a)a.d=Math.round(m)}else r.o[key]=Object.assign(r.o[key]||{},{dur:Math.round(m)})});toast('تم ✓')}})
 }
 function formMvPick(key){
-  const t=todayStr()
   openForm({title:'انقله ليوم',fields:[{name:'n',label:'أي يوم؟',type:'select',value:'1',options:Array.from({length:7},(_,i)=>({v:String(i+1),l:(i===0?'بكرة — ':i===1?'بعد بكرة — ':'')+DAYS[dowOf(addDays(ds(),i+1))]+' '+fmtD(addDays(ds(),i+1))}))}],submit:'انقل',onSubmit:v=>{moveDay(key,+v.n)}})
 }
 function formSwap(key){
@@ -845,7 +811,7 @@ function formCustom(id){
    const o={id:c?c.id:uid(),t:v.t.trim(),ic:v.ic,d:Math.round(d),a:v.a,z:v.z,days:v.dy==='wk'?[0,1,2,3,4]:v.dy==='we'?[5,6]:[0,1,2,3,4,5,6]}
    P.custom=P.custom||[];if(c)P.custom[P.custom.findIndex(x=>x.id===c.id)]=o;else P.custom.push(o);persist();toast('تم ✓')}})
 }
-/* ---------- جوجل كالندر: رفع تلقائي باتجاه واحد (اليومية هي المصدر) ---------- */
+
 const GC={tok:null,exp:0,busy:false,dirty:false,err:'',timer:null,needAuth:false,silentTried:false,last:null}
 const GSCOPE='https://www.googleapis.com/auth/calendar.app.created'
 const GBASE='https://www.googleapis.com/calendar/v3'
@@ -868,7 +834,7 @@ async function gcApi(method,path,body,retry){
   if(r.status===401&&!retry){GC.tok=null;return gcApi(method,path,body,true)}
   if(r.status===204)return null
   const j=await r.json().catch(()=>({}))
-  if(!r.ok){const m=(j.error&&j.error.message)||('HTTP '+r.status);throw Object.assign(new Error(r.status===403&&/not been used|disabled|accessNotConfigured/i.test(m)?'فعّل Google Calendar API بمشروعك (الخطوة 2)':r.status===403?'جوجل رفض الصلاحية: '+m:m),{code:r.status})}
+  if(!r.ok){const m=(j.error&&j.error.message)||('HTTP '+r.status);throw Object.assign(new Error(r.status===403&&/not been used|disabled|accessNotConfigured/i.test(m)?'فعّل Google Calendar API بمشروعك':r.status===403?'جوجل رفض الصلاحية: '+m:m),{code:r.status})}
   return j
 }
 const gcId=(date,key)=>[...new TextEncoder().encode('pl|'+date+'|'+key)].map(b=>b.toString(16).padStart(2,'0')).join('')
@@ -881,7 +847,7 @@ function gcEvent(date,b){
 async function gcEnsureCal(){
   const c=gcCfg()
   if(c.calId)return c.calId
-  const j=await gcApi('POST','/calendars',{summary:'اليومية',description:'يُدار تلقائياً من صفحة اليومية. لا تعدّل أحداثه يدوياً.',timeZone:'Asia/Riyadh'})
+  const j=await gcApi('POST','/calendars',{summary:'اليومية',description:'يُدار تلقائياً من صفحة اليومية.',timeZone:'Asia/Riyadh'})
   PS().gcal=Object.assign({},c,{calId:j.id});saveLocal();if(window.__planPush)window.__planPush();return j.id
 }
 function gcDesired(){
@@ -914,10 +880,9 @@ async function gcSync(manual){
 }
 function gcSchedule(){const c=gcCfg();if(!c.cid||!c.on)return;clearTimeout(GC.timer);GC.timer=setTimeout(()=>gcSync(false),4000)}
 function formGcal(){
-  openForm({title:'ربط جوجل كالندر',sub:'الصق «معرّف العميل» (Client ID) من Google Cloud. خطواته بالإعدادات.',fields:[{name:'c',label:'Client ID',value:gcCfg().cid||'',ph:'123456-abc.apps.googleusercontent.com'}],submit:'احفظ واربط',onSubmit:v=>{
+  openForm({title:'ربط جوجل كالندر',sub:'الصق «معرّف العميل» (Client ID) من Google Cloud.',fields:[{name:'c',label:'Client ID',value:gcCfg().cid||'',ph:'123456-abc.apps.googleusercontent.com'}],submit:'احفظ واربط',onSubmit:v=>{
    const c=v.c.trim();if(!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(c))return 'الصيغة غلط: لازم ينتهي بـ apps.googleusercontent.com'
-   PS().gcal=Object.assign({calId:''},gcCfg(),{cid:c,on:true});if(c!==gcCfg().cid){}
-   persist();gcConnect()}})
+   PS().gcal=Object.assign({calId:''},gcCfg(),{cid:c,on:true});persist();gcConnect()}})
 }
 async function gcConnect(){
   GC.err='';GC.busy=false
@@ -925,7 +890,18 @@ async function gcConnect(){
   catch(e){GC.err=e.message;toast('تعذّر الربط: '+e.message)}
   render()
 }
-/* ---------- تصدير للتقويم (اتجاه واحد) ---------- */
+async function sendCalendarOneClick(){
+  const c=gcCfg()
+  if(!c.cid)return formGcal()
+  if(!c.on){PS().gcal=Object.assign({},c,{on:true});saveLocal()}
+  GC.silentTried=false
+  try{
+    if(!GC.tok||Date.now()>=GC.exp-60000)await gcToken(true)
+    await gcSync(true)
+    toast(GC.err?'تعذّر: '+GC.err:'تم الإرسال للرزنامة ✓ ('+(GC.last?GC.last.n:0)+')')
+  }catch(e){GC.err=e.message;toast('تعذّر الإرسال: '+e.message);render()}
+}
+
 const icsDT=(date,min)=>{const dd=min>=1440?addDays(date,1):date,m=min%1440;return dd.replace(/-/g,'')+'T'+pad(Math.floor(m/60))+pad(m%60)+'00'}
 function toICSPlan(days=7){
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//plan//AR','CALSCALE:GREGORIAN','BEGIN:VTIMEZONE','TZID:Asia/Riyadh','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0300','TZOFFSETTO:+0300','TZNAME:+03','END:STANDARD','END:VTIMEZONE'],t=todayStr()
@@ -945,18 +921,18 @@ function dayText(date){
   return DAYS[dowOf(date)]+' '+fmtD(date)+':\n'+P.blocks.filter(b=>!b.sleepMark).map(b=>tmS(b.s)+'–'+tmS(b.s+b.d)+' '+b.ic+' '+b.t+(b.det?' ('+b.det+')':'')).join('\n')
 }
 function showText(title,txt){
-  const d=$('#pf');d.innerHTML=`<div class="dlg-t">${esc(title)}</div><div class="dlg-s">انسخه وأرسله لي بالمحادثة، وأرفعه لجوجل كالندر.</div><textarea class="inp" id="cpt" rows="10" readonly style="direction:rtl">${esc(txt)}</textarea><div class="dlg-foot"><div class="dlg-a"><button class="btn" id="cpX">إغلاق</button><button class="btn pri" id="cpOk">📋 انسخ</button></div></div>`
+  const d=$('#pf');d.innerHTML=`<div class="dlg-t">${esc(title)}</div><div class="dlg-s">انسخه أو احفظه.</div><textarea class="inp" id="cpt" rows="10" readonly style="direction:rtl">${esc(txt)}</textarea><div class="dlg-foot"><div class="dlg-a"><button class="btn" id="cpX">إغلاق</button><button class="btn pri" id="cpOk">📋 انسخ</button></div></div>`
   $('#cpX').onclick=()=>d.close()
   $('#cpOk').onclick=async()=>{const ta=$('#cpt');ta.select();try{await navigator.clipboard.writeText(txt);toast('تم النسخ ✓')}catch(e){try{document.execCommand('copy');toast('تم النسخ ✓')}catch(e2){toast('حدّده وانسخه يدوياً')}}}
   if(d.open)d.close();d.showModal()
 }
 function formAdhoc(start){
   const now=Math.ceil(nowM()/5)*5
-  openForm({title:'⚡ شي طارئ',sub:'ينزل كبلوك ثابت، والبلوكات المرنة تنزاح لحالها حواليه.',fields:[
-   {name:'t',label:'وش هو؟',value:'',ph:'مثلاً: أروح مشوار / زيارة / ضيف'},
+  openForm({title:'⚡ إضافة بلوك',sub:'ينزل في الوقت اللي تحدده، والبلوكات المرنة تنزاح لحالها حواليه.',fields:[
+   {name:'t',label:'وش هو؟',value:'',ph:'مثلاً: تمرين / تقنية / مشوار / زيارة'},
    {name:'s',label:'يبدأ متى؟',type:'time',value:m2hm(start!=null?start:now)},
    {name:'d',label:'كم دقيقة؟',type:'dec',value:'60'},
-   {name:'ic',label:'نوعه',type:'select',value:'⚡',options:[{v:'⚡',l:'⚡ طارئ'},{v:'🚗',l:'🚗 مشوار'},{v:'👥',l:'👥 زيارة / ضيف'},{v:'📞',l:'📞 مكالمة'},{v:'🧾',l:'🧾 مهمة'}]},
+   {name:'ic',label:'نوعه',type:'select',value:'⚡',options:[{v:'⚡',l:'⚡ بلوك / طارئ'},{v:'🏋️',l:'🏋️ تمرين'},{v:'🛠️',l:'🛠️ تقنية'},{v:'📚',l:'📚 مذاكرة'},{v:'🚗',l:'🚗 مشوار'},{v:'👥',l:'👥 زيارة / ضيف'}]},
    {name:'day',label:'أي يوم؟',type:'seg',value:String(ui.day),options:[{v:'0',l:'اليوم'},{v:'1',l:'بكرة'}]}
   ],submit:'نزّله',onSubmit:v=>{
    if(!v.t.trim())return 'اكتب وش هو';const s=hm2m(v.s),dd=parseDec(v.d);if(isNaN(s))return 'اختر الوقت';if(!(dd>=5&&dd<=600))return 'المدة بين 5 و600 دقيقة'
@@ -973,7 +949,7 @@ function formMoveTo(key){
 function formSetEdit(){
   const P=PS(),yn=[{v:'1',l:'نعم'},{v:'0',l:'لا'}]
   openForm({title:'إعدادات اليومية',fields:[
-   {name:'buf',label:'مساحة بين البلوكات (دقايق)',type:'select',value:String(P.buf),options:[5,10,15,20].map(x=>({v:String(x),l:x+' د'}))},
+   {name:'buf',label:'مساحة بين البلوكات (دقايق)',type:'select',value:String(P.buf),options:[0,5,10,15,20].map(x=>({v:String(x),l:x+' د'}))},
    {name:'travel',label:'الطريق للجيم (دقيقة)',type:'dec',value:String(P.travel)},{name:'ret',label:'الرجوع والاستحمام (دقيقة)',type:'dec',value:String(P.ret)},
    {name:'pl',label:'وقت الصلاة بالمسجد (دقيقة)',type:'dec',value:String(P.prayLen)},
    {name:'g1',label:'التمرين: أبكر وقت أبدأ الطريق',type:'time',value:P.gymWin[0]},{name:'g2',label:'التمرين: آخر وقت أبدأ الطريق',type:'time',value:P.gymWin[1]},
@@ -987,11 +963,14 @@ function formSetEdit(){
    persist();toast('تم ✓')
   }})
 }
+
 const ACT={
  tab:id=>{ui.tab=id;render(false);window.scrollTo({top:0})},day:id=>{ui.day=+id;render()},
  blk:id=>blockDialog(id),
  done:id=>{const d=ds(),b=findBlock(id,d);if(!b)return;const want=!b.done;ovrEdit(d,r=>{const o=r.o[id]=r.o[id]||{};o.done=want});if($('#pf').open)blockDialog(id)},
  skip:id=>{ovrEdit(ds(),r=>{r.o[id]=Object.assign(r.o[id]||{},{skip:true})});$('#pf').open&&$('#pf').close();toast('تخطّيته اليوم ✓')},
+ forceSlot:id=>forcePlaceNow(id),
+ mvUnp:id=>{const [k,n]=id.split('|');moveDay(k,+n)},
  shift:id=>{const [k,m]=id.split('|'),b=findBlock(k);if(!b)return;ovrEdit(ds(),r=>{if(b.adhoc){const a=r.adhoc.find(x=>'ad:'+x.id===k);if(a)a.s+=+m}else r.o[k]=Object.assign(r.o[k]||{},{start:b.s+(+m)})});if($('#pf').open)blockDialog(k)},
  moveTo:id=>{$('#pf').close();formMoveTo(id)},
  auto:id=>{ovrEdit(ds(),r=>{if(r.o[id]){delete r.o[id].start;delete r.o[id].dur}});if($('#pf').open)blockDialog(id)},
@@ -999,6 +978,7 @@ const ACT={
  custAdd:()=>formCustom(),custEdit:id=>formCustom(id),
  gcSet:()=>formGcal(),gcNow:()=>{GC.silentTried=false;gcSync(true).then(()=>{toast(GC.err?'تعذّر: '+GC.err:'تمت المزامنة ✓');render()})},gcConn:()=>gcConnect(),
  gcOff:()=>{const c=gcCfg();try{if(GC.tok&&window.google)window.google.accounts.oauth2.revoke(GC.tok,()=>{})}catch(e){}GC.tok=null;PS().gcal=Object.assign({},c,{on:false});persist();toast('انفصل. أحداث التقويم تبقى')},gcOn:()=>{PS().gcal=Object.assign({calId:''},gcCfg(),{on:true});persist();GC.silentTried=false;gcSchedule()},
+ calSend:()=>sendCalendarOneClick(),
  icsPlan:()=>{const b=new Blob([toICSPlan(7)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='plan-7days.ics';document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل جدول 7 أيام')},
  copyDay:()=>showText('جدول '+(ui.day===0?'اليوم':ui.day===1?'بكرة':'بعد بكرة'),dayText(ds())),
  adDel:id=>{ovrEdit(ds(),r=>{r.adhoc=r.adhoc.filter(a=>'ad:'+a.id!==id)});$('#pf').open&&$('#pf').close();toast('انحذف ✓')},
@@ -1009,18 +989,9 @@ const ACT={
 }
 const guideHtml=()=>`<div class="dlg-t">دليل اليومية</div><div class="guide">
 <p class="lead">هذي صفحة تجمع كل أقسامك بجدول واحد: <b>الحين وش أسوي؟</b> و<b>بعدين وش عندي؟</b></p>
-<h4>كيف تشتغل</h4><ul><li><b>ثابت:</b> الصلوات ومواعيد القرآن والمحاضرات والدوام (ما تتحرك).</li><li><b>مرن:</b> التمرين (مع الطريق) والوجبات والتسوق والتقنية والمذاكرة: تدخل الفراغات بأوقاتها المفضّلة مع مساحة بين كل بلوك.</li><li><b>شي طارئ؟</b> زر «⚡ طارئ»: ينزل كبلوك ثابت والمرن ينزاح لحاله، ويقول لك وش تحرّك.</li></ul>
-<h4>المثلث ▲</h4><p>فوق كل قسم بشريط التنقل يظهر مثلث لما فيه شي لازم تسويه الحين (أو بعد دقايق) بهالقسم. اضغطه يوريك وش تسوي جواه. يختفي لما تخلصه.</p>
-<h4>ملاحظات</h4><ul><li>اللي تقراه من الأقسام يحتاج تفتح كل قسم مرة وحدة على الأقل ليتزامن.</li><li><b>جوجل كالندر:</b> من «الإعدادات» تربطه مرة وحدة، وبعدها يتحدّث لحاله والصفحة مفتوحة.</li><li>النوم والدوام ومدة التمرين تُعدَّل من «الدين ← الجدول ← قيودي».</li></ul></div><div class="dlg-foot"><div class="dlg-a"><button class="btn pri" id="gclose">تمام</button></div></div>`
+<h4>كيف تشتغل</h4><ul><li><b>ثابت:</b> الصلوات ومواعيد القرآن والمحاضرات والدوام (ما تتحرك).</li><li><b>مرن:</b> التمرين (مع الطريق) والوجبات والتسوق والتقنية والمذاكرة: تدخل الفراغات بأوقاتها المفضّلة، وإذا ضاق الوقت يخفف المسافة تلقائياً أو يعطيك خيارات إنزالها بأقرب وقت أو نقلها.</li><li><b>إضافة بلوك أو إرسال للرزنامة:</b> أضف أي بلوك بالوقت والمدة اللي تبغاها، وأرسله مباشرة للرزنامة بزر «📅 رزنامة».</li></ul></div><div class="dlg-foot"><div class="dlg-a"><button class="btn pri" id="gclose">تمام</button></div></div>`
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.tagName==='A')return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.id,t)}})
-document.addEventListener('pointerdown',()=>{},{once:true})
 
-/* =====================================================================
-   المزامنة بين الأجهزة (Firebase Firestore)
-   كل نوع بيانات في مجموعة (collection) مستقلة تحت وثيقة المستخدم:
-   users/{uid}/fin_tx · fin_pay · fin_debt · fin_inv · fin_meta/main
-   (قسم الجامعة يبقى في users/{uid} نفسها، ما نلمسه)
-   ===================================================================== */
 const FB_VERSION='12.19.0'
 const FIREBASE_CONFIG={
   apiKey:'AIzaSyBOAwmPFc6c5cU4a0HAfobg0Y0WeJQ9h1M',
@@ -1054,8 +1025,8 @@ function setSyncStatus(kind,detail){
 }
 function errText(e){
   const code=(e&&e.code)||''
-  if(code==='permission-denied')return 'رُفضت الصلاحيات: أضف قاعدة users/{uid}/{document=**} في Rules'
-  if(code==='not-found'||code==='failed-precondition')return code+': أنشئ قاعدة Firestore من الكونسول'
+  if(code==='permission-denied')return 'رُفضت الصلاحيات في Firestore Rules'
+  if(code==='not-found'||code==='failed-precondition')return code+': أنشئ قاعدة Firestore'
   return code||String(e&&e.message||e)
 }
 function pushChanges(){
@@ -1080,16 +1051,13 @@ function firstSync(){
   const flag='plan_sync_init_'+SYNC.uid,R=SYNC.first
   const remoteEmpty=COLS.every(([k])=>!R[k].length)&&!R.meta
   if(remoteEmpty){
-    // السيرفر فاضي: نرفع كل اللي عندنا
     COLS.forEach(([k])=>SYNC.last[k]={});SYNC.last.meta='';SYNC.ready=true;pushChanges()
   }else if(!localStorage.getItem(flag)){
-    // أول مرة لهذا الجهاز: ندمج حسب المعرّف (السيرفر يفوز لو نفس المعرّف) بدون ما نخسر شي محلي
     COLS.forEach(([k])=>{const m=new Map(REAL[k].map(x=>[x.id,x]));R[k].forEach(x=>m.set(x.id,x));REAL[k]=[...m.values()]})
     if(R.meta)applyMeta(R.meta)
     COLS.forEach(([k])=>SYNC.last[k]=mapOf(R[k]));SYNC.last.meta=R.meta?metaStr():''
     SYNC.ready=true;pushChanges();saveLocal();render()
   }else{
-    // جهاز معروف: السيرفر هو المرجع
     COLS.forEach(([k])=>REAL[k]=R[k]);if(R.meta)applyMeta(R.meta)
     COLS.forEach(([k])=>SYNC.last[k]=mapOf(R[k]));SYNC.last.meta=metaStr()
     SYNC.ready=true;saveLocal();render()
@@ -1137,7 +1105,7 @@ function updateAuthBtn(user){
 const AUTH_ERR={
   'auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/invalid-email':'صيغة الإيميل غير صحيحة','auth/user-disabled':'هذا الحساب معطّل',
   'auth/too-many-requests':'محاولات كثيرة، انتظر شوي وجرّب مرة ثانية','auth/network-request-failed':'ما فيه اتصال بالإنترنت',
-  'auth/operation-not-allowed':'الدخول بالإيميل غير مفعّل: Firebase ← Authentication ← Sign-in method'
+  'auth/operation-not-allowed':'الدخول بالإيميل غير مفعّل'
 }
 function wireLogin(){
   const dlg=$('#login-dlg')
@@ -1160,7 +1128,7 @@ function wireGate(){
   $g('gate-forgot').onclick=async()=>{
     const em=$g('gate-email').value.trim()
     if(!em){msg.textContent='اكتب إيميلك فوق أول، ثم اضغط «نسيت كلمة السر».';return}
-    try{await SYNC.au.sendPasswordResetEmail(SYNC.auth,em);msg.textContent='إذا الإيميل مسجّل، بيوصلك رابط لإعادة تعيين كلمة السر (شيّك البريد المزعج).'}
+    try{await SYNC.au.sendPasswordResetEmail(SYNC.auth,em);msg.textContent='إذا الإيميل مسجّل، بيوصلك رابط لإعادة تعيين كلمة السر.'}
     catch(e){msg.textContent=AUTH_ERR[e.code]||('خطأ: '+(e.code||e.message))}
   }
 }
@@ -1168,8 +1136,8 @@ async function initSync(){
   wireLogin()
   GATE.checking();wireGate()
   const proto=location.protocol,weird=!(proto==='http:'||proto==='https:'||proto==='file:')
-  if(weird){setSyncStatus('needhttps');GATE.error('افتح الصفحة من رابط الموقع (https) عشان تسجّل دخول. هذا الملف مفتوح من مكان ما يدعم تسجيل الدخول.')}
-  const watchdog=setTimeout(()=>{if(!SYNC.authReady){setSyncStatus(weird?'needhttps':'error','ما استجاب Firebase خلال 10 ثواني. تأكد من الإنترنت وافتح الصفحة من رابط https');GATE.error(weird?'افتح الصفحة من رابط الموقع (https) عشان تسجّل دخول. هذا الملف مفتوح من مكان ما يدعم تسجيل الدخول.':'ما استجاب Firebase خلال 10 ثواني. تأكد من الإنترنت وجرّب مرة ثانية.')}},SYNC_TIMEOUT_MS)
+  if(weird){setSyncStatus('needhttps');GATE.error('افتح الصفحة من رابط الموقع (https) عشان تسجّل دخول.')}
+  const watchdog=setTimeout(()=>{if(!SYNC.authReady){setSyncStatus(weird?'needhttps':'error','ما استجاب Firebase خلال 10 ثواني');GATE.error('ما استجاب Firebase خلال 10 ثواني. تأكد من الإنترنت وجرّب مرة ثانية.')}},SYNC_TIMEOUT_MS)
   try{
     const base='https://www.gstatic.com/firebasejs/'+FB_VERSION+'/'
     const [appM,authM,fsM]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')])
@@ -1181,16 +1149,14 @@ async function initSync(){
       SYNC.authReady=true;clearTimeout(watchdog)
       if(user){GATE.unlock();startSync(user)}else{GATE.form();stopSync();setSyncStatus('off');updateAuthBtn(null)}
     })
-  }catch(e){clearTimeout(watchdog);setSyncStatus('error','تعذّر تحميل Firebase، تأكد من الإنترنت');GATE.error('تعذّر الاتصال بخدمة تسجيل الدخول. تأكد من الإنترنت وجرّب مرة ثانية.')}
+  }catch(e){clearTimeout(watchdog);setSyncStatus('error','تعذّر تحميل Firebase');GATE.error('تعذّر الاتصال بخدمة تسجيل الدخول. تأكد من الإنترنت وجرّب مرة ثانية.')}
 }
 
-
-/* ---------- قراءة بيانات الأقسام (قراءة فقط) ---------- */
 let unsubs=[],watchDate=null
 function watchStop(){unsubs.forEach(u=>{try{u()}catch(e){}});unsubs=[];watchDate=null}
 function startWatch(){
   watchStop();watchDate=todayStr()
-  const fs=SYNC.fs,d=watchDate,fail=e=>{},got=k=>{X.got[k]=true}
+  const fs=SYNC.fs,d=watchDate,fail=()=>{},got=k=>{X.got[k]=true}
   const doc=(c,id,cb,k)=>unsubs.push(fs.onSnapshot(docRef(c,id),{},s=>{cb(s.exists()?s.data():null);if(k)got(k);recompute()},fail))
   const qry=(c,cb)=>unsubs.push(fs.onSnapshot(fs.query(colRef(c),fs.where('date','==',d)),{},s=>{cb(s.docs.map(x=>x.data()));recompute()},fail))
   doc('rel_meta','main',v=>{X.rel.settings=v?v.settings:null},'rel_meta')
@@ -1217,17 +1183,17 @@ applyHash();addEventListener('hashchange',()=>{if(applyHash()){render(false);win
 recompute();window.__ready=true
 render(false)
 initSync()
-
 </script>
-<script>/* تحذير اسم الملف */(function(){var exp='plan.html',seg='';try{seg=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){}var ok=!seg||seg===exp||(location.protocol!=='file:'&&seg===exp.replace('.html',''));if(ok)return;var d=document.createElement('div');d.className='no-print';d.setAttribute('role','alert');d.style.cssText='position:relative;z-index:2147483647;background:#b3261e;color:#fff;padding:12px 14px;font:600 13px/1.7 system-ui,sans-serif;text-align:center;direction:rtl';d.textContent='⚠ اسم هذا الملف «'+seg+'» غلط. لازم يكون «'+exp+'» بالضبط، وإلا زر التنقل بين الأقسام ما يشتغل. غيّر اسمه (كليك يمين ← Rename).';document.body.insertBefore(d,document.body.firstChild)})();</script>
-<!--PB--><style id="pb-css">
+<script>(function(){var exp='plan.html',seg='';try{seg=decodeURIComponent(location.pathname.split('/').pop()||'')}catch(e){}var ok=!seg||seg===exp||(location.protocol!=='file:'&&seg===exp.replace('.html',''));if(ok)return;var d=document.createElement('div');d.className='no-print';d.setAttribute('role','alert');d.style.cssText='position:relative;z-index:2147483647;background:#b3261e;color:#fff;padding:12px 14px;font:600 13px/1.7 system-ui,sans-serif;text-align:center;direction:rtl';d.textContent='⚠ اسم هذا الملف «'+seg+'» غلط. لازم يكون «'+exp+'» بالضبط.';document.body.insertBefore(d,document.body.firstChild)})();</script>
+<style id="pb-css">
 .site-nav a{position:relative}
 .site-nav .tri{position:absolute;top:0;inset-inline-end:4px;font-size:9px;line-height:1;color:#1c0f00;background:#ffb454;border-radius:6px;padding:2px 4px;font-weight:800;box-shadow:0 0 0 2px rgba(0,0,0,.4);animation:pbp 1.6s infinite}
 @keyframes pbp{50%{transform:scale(1.18)}}
 #pbp{position:fixed;inset-inline:10px;top:74px;z-index:90;max-height:72vh;overflow:auto;padding:14px;border-radius:18px;background:rgba(20,18,34,.98);border:1px solid rgba(255,180,84,.65);box-shadow:0 16px 40px rgba(0,0,0,.6);direction:rtl;font-family:inherit;color:#f1effa}
 #pbp h4{margin:0 0 6px;font-size:15px}#pbp .it{padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}#pbp .it b{font-size:14px;line-height:1.6}#pbp .it small{display:block;color:#a39fc0;font-size:12px;line-height:1.7;margin-top:2px}
 #pbp .bs{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}#pbp button,#pbp a{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:inherit;text-decoration:none;cursor:pointer}#pbp a.go{background:#ffb454;color:#1c0f00;border-color:transparent;font-weight:700}
-</style><script>(function(){
+</style>
+<script>(function(){
  if(window.PB)return
  var P=location.pathname.split('/').pop()||'index.html',SEC=(P.replace('.html','')||'index'),SK='plan_state',DK='plan_done',ZK='plan_snooze'
  var NAMES={deen:'الدين',fitness:'التمارين',nutrition:'الغذاء',tech:'التقنية',index:'الجامعة',finance:'المالية'}
@@ -1253,5 +1219,6 @@ initSync()
  window.PB={refresh:function(){check();paint()},items:items}
  window.addEventListener('storage',function(){paint()});setInterval(function(){check();paint()},20000)
  if(document.readyState!=='loading')window.PB.refresh();else document.addEventListener('DOMContentLoaded',function(){window.PB.refresh()})
-})();</script><!--/PB--></body>
+})();</script>
+</body>
 </html>
