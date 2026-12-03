@@ -70,6 +70,7 @@ input,select{font-family:inherit;color:inherit}
 .tag.warn{background:rgba(255,122,110,.12);color:var(--coral);border-color:rgba(255,122,110,.3)}
 .tag.mid{background:rgba(255,163,92,.14);color:var(--amber);border-color:rgba(255,163,92,.35)}
 .tag.ok{background:rgba(167,139,250,.12);color:var(--emerald);border-color:rgba(167,139,250,.3)}
+.tag.rec{background:rgba(109,183,255,.12);color:var(--sky);border-color:rgba(109,183,255,.32)}
 .link{font-size:12px;color:var(--emerald)}
 .empty{text-align:center;color:var(--faint);padding:26px 10px;font-size:13px;line-height:1.8}
 .note{font-size:11.5px;color:var(--faint);line-height:1.8;margin-top:12px}
@@ -185,19 +186,25 @@ select.inp option{background:#1b1835}
 .site-nav a{display:flex!important;flex-direction:column!important;align-items:center;gap:2px;font-size:10px!important;font-weight:600;padding:7px 1px!important;line-height:1.25;white-space:nowrap!important;min-width:0;position:relative}
 .site-nav a i{font-style:normal;font-size:16px;line-height:1}
 
-/* ===== خاص باليومية + السحب وتقييم الترتيب ===== */
+/* ===== خاص باليومية + السحب وتقييم الترتيب + فواصل الوقت ===== */
 .pos{color:#3ddc97}.neg{color:#ff7a6e}
 .top2{display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px 12px;gap:10px;flex-wrap:wrap}.hijri{font-size:21px;font-weight:700;color:var(--emerald)}
-.blk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-inline-start:4px solid var(--c,#666);margin-bottom:8px;cursor:pointer;position:relative;transition:transform .14s,border-color .14s,background .14s;user-select:none}
+.blk{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-inline-start:4px solid var(--c,#666);margin-bottom:0;cursor:pointer;position:relative;transition:transform .14s,border-color .14s,background .14s;user-select:none}
 .blk .drag-h{width:24px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint);font-size:14px;flex-shrink:0;cursor:grab;touch-action:none}
 .blk .drag-h:hover{background:rgba(255,255,255,.07);color:var(--text)}
 .blk.dragging{opacity:.42;transform:scale(.98);border-style:dashed}
-.blk.drop-above{border-top:3px solid var(--emerald);margin-top:-2px}
-.blk.drop-below{border-bottom:3px solid var(--emerald);margin-bottom:10px}
-.blk .bt{width:78px;flex-shrink:0;text-align:center}.blk .bt b{display:block;font-size:13px}.blk .bt small{color:var(--muted);font-size:11px}
+.blk.drop-above{border-top:3px solid var(--emerald)}
+.blk.drop-below{border-bottom:3px solid var(--emerald)}
+.blk .bt{width:82px;flex-shrink:0;text-align:center}.blk .bt b{display:block;font-size:13px}.blk .bt small{color:var(--muted);font-size:11px}
 .blk .bm{flex:1;min-width:0}
 .blk .bn{font-size:14px;font-weight:600;line-height:1.7}.blk .bd{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.7}
+.blk .b-rec{font-size:11px;color:var(--sky);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .blk.isnow{background:rgba(167,139,250,.16);border-color:var(--c)}.blk.past{opacity:.55}.blk.bdone .bn{text-decoration:line-through;opacity:.7}
+.gap-sep{display:flex;align-items:center;gap:8px;margin:4px 10px;padding:3px 10px;border-radius:99px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.08)}
+.gap-sep.ok{color:#8ce0b8;border-color:rgba(61,220,151,.22);background:rgba(61,220,151,.05)}
+.gap-sep.tight{color:#ffc58f;border-color:rgba(255,163,92,.35);background:rgba(255,163,92,.08)}
+.gap-sep.touch{color:#e6c36a;border-color:rgba(230,195,106,.3);background:rgba(230,195,106,.06)}
+.gap-sep.overlap{color:#ff8d82;border-color:rgba(255,122,110,.45);background:rgba(255,122,110,.1)}
 .ptl{display:block;position:relative}
 .drag-ghost{position:fixed;z-index:95;pointer-events:none;padding:10px 14px;border-radius:14px;background:#25214a;border:1px solid var(--emerald);box-shadow:0 16px 36px rgba(0,0,0,.65);font-size:13px;font-weight:600;color:var(--text);transform:translate(-50%,-50%);white-space:nowrap}
 .plegend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px;font-size:11px;color:var(--muted)}.plg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px}
@@ -209,6 +216,7 @@ select.inp option{background:#1b1835}
 .rank-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .rank-reasons{padding-inline-start:18px;font-size:12px;color:var(--muted);line-height:1.8;margin:4px 0 8px}
 .rank-reasons li{margin-bottom:2px}
+.quick-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.two-col{grid-template-columns:1fr}}
 dialog#pf{width:min(520px,100vw)}
@@ -401,33 +409,48 @@ function shopLate(){
 const sunanBits={fajr:[0],dhuhr:[1,2,3],maghrib:[4],isha:[5]}
 const SECS={deen:{c:'#e9c46a',n:'الدين'},fitness:{c:'#ff8c5a',n:'التمارين'},nutrition:{c:'#b4e04a',n:'الغذاء'},tech:{c:'#5ec8ff',n:'التقنية'},index:{c:'#c4a8ff',n:'الجامعة'},finance:{c:'#2fd8a4',n:'المالية'}}
 
+/* ===== حساب المنصوح به لكل بلوكة ===== */
+function recommendedSpec(b,P){
+  const recDur=b.recDur!=null?b.recDur:b.d
+  let recWinTxt=''
+  if(b.fixed&&!b.manual&&!b.adhoc&&!b.pinned){
+    recWinTxt='موعد ثابت ('+tmS(b.s)+')'
+  }else if(b.after){
+    recWinTxt='بعد إتمام البلوك السابق'
+  }else if(b.win&&b.win.length){
+    const [ws,we]=b.win[0]
+    recWinTxt=tmS(ws)+' – '+tmS(we)
+  }
+  return {recDur,recWinTxt}
+}
+
 function genBlocks(date,O){
   O=O||{}
   const L=LIFE(),dow=dowOf(date),pt=prayerTimes(date),P=PS(),B=[],fri=dow===5,isT=date===todayStr()
   const wake=hm2m(L.wake),fast=fasting(date),R=RS(),slots=R.slots||DEF_SLOTS,qz=R.qiyam||{min:3},al=R.alerts||{}
-  const add=b=>{b.buf=b.buf==null?P.buf:b.buf;if(/^(meal:|adh)/.test(b.key))b.ignoreSoft=true;B.push(b)}
+  const add=b=>{b.buf=b.buf==null?P.buf:b.buf;if(/^(meal:|adh)/.test(b.key))b.ignoreSoft=true;if(b.recDur==null)b.recDur=b.d;B.push(b)}
   const rd=isT&&X.rel.day&&X.rel.day.id===date?X.rel.day:null,sn=rd?rd.sn|0:0
   const pl=P.prayLen
   ;['fajr','dhuhr','asr','maghrib','isha'].forEach(k=>{
     let s=Math.round(pt[k]);if(k==='fajr')s=Math.max(s,hm2m(L.fajr))
     const nm=k==='dhuhr'&&fri?'الجمعة':PRL[k]
     const det={fajr:'ركعتا الفجر قبل الفريضة',dhuhr:fri?'تطوّع قبل الجمعة + ركعتان بعدها':'أربع قبل الظهر + ركعتان بعدها',asr:'',maghrib:'ركعتان بعد المغرب',isha:'ركعتان بعد العشاء'}[k]
-    add({key:'pr:'+k,sec:'deen',ic:'🕌',t:'صلاة '+nm,det,link:'deen.html#worship-sunan',s,d:pl,fixed:true,buf:5,pray:true,
+    add({key:'pr:'+k,sec:'deen',ic:'🕌',t:'صلاة '+nm,det,link:'deen.html#worship-sunan',s,d:pl,recDur:pl,fixed:true,buf:5,pray:true,
       auto:()=>{const bt=sunanBits[k];return bt?bt.every(b=>sn&(1<<b)):false}})
   })
   slots.filter(x=>x.days.includes(dow)).forEach(x=>{
     const t=hm2m(x.t),tail=t<180,K={read:['📖','ورد القراءة'],hifz:['🧠','الحفظ'],rev:['🔁','المراجعة']}[x.k]
-    add({key:'qs:'+x.id,sec:'deen',ic:K[0],t:K[1],det:'من «الدين ← القرآن»: يوريك من وين لوين',link:'deen.html#quran',s:t+(tail?1440:0),d:x.dur,fixed:true,tail,
+    add({key:'qs:'+x.id,sec:'deen',ic:K[0],t:K[1],det:'من «الدين ← القرآن»: يوريك من وين لوين',link:'deen.html#quran',s:t+(tail?1440:0),d:x.dur,recDur:x.dur,fixed:true,tail,
       auto:()=>X.rel.q.some(e=>e.kind===x.k&&!e.past)})
   })
-  if(al.cats?al.cats.qiyam:true)add({key:'qiyam',sec:'deen',ic:'🌙',t:'الوتر (قيام الليل)',det:'وتر '+(qz.min||3)+' كحد أدنى، أو '+(qz.norm||5),link:'deen.html#worship-qiyam',s:hm2m(al.qiyamT||'00:20')+(hm2m(al.qiyamT||'00:20')<180?1440:0),d:15,fixed:true,tail:true,auto:()=>rd?(rd.qy|0)>=(qz.min||3):false})
+  if(al.cats?al.cats.qiyam:true)add({key:'qiyam',sec:'deen',ic:'🌙',t:'الوتر (قيام الليل)',det:'وتر '+(qz.min||3)+' كحد أدنى، أو '+(qz.norm||5),link:'deen.html#worship-qiyam',s:hm2m(al.qiyamT||'00:20')+(hm2m(al.qiyamT||'00:20')<180?1440:0),d:15,recDur:15,fixed:true,tail:true,auto:()=>rd?(rd.qy|0)>=(qz.min||3):false})
   if(P.adhkar){
-    add({key:'adhm',sec:'deen',ic:'🌅',t:'أذكار الصباح',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,win:[[wake+10,wake+150]],fb:[[wake+5,wake+300]],prio:4,buf:5,auto:()=>rd&&rd.am?['ikhlas','falaq','nas'].every(k=>(rd.am[k]||0)>=3):false})
-    add({key:'adhe',sec:'deen',ic:'🌇',t:'أذكار المساء',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,win:[[Math.round(pt.asr)+30,Math.round(pt.maghrib)-12]],fb:[[Math.round(pt.asr)+20,Math.round(pt.maghrib)+45]],prio:4,buf:5,auto:()=>rd&&rd.pm?['ikhlas','falaq','nas'].every(k=>(rd.pm[k]||0)>=3):false})
+    add({key:'adhm',sec:'deen',ic:'🌅',t:'أذكار الصباح',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,recDur:10,win:[[wake+10,wake+150]],fb:[[wake+5,wake+300]],prio:4,buf:5,auto:()=>rd&&rd.am?['ikhlas','falaq','nas'].every(k=>(rd.am[k]||0)>=3):false})
+    add({key:'adhe',sec:'deen',ic:'🌇',t:'أذكار المساء',det:'الإخلاص والمعوذتان ×3 كحد أدنى',link:'deen.html#worship-adhkar',s:0,d:10,recDur:10,win:[[Math.round(pt.asr)+30,Math.round(pt.maghrib)-12]],fb:[[Math.round(pt.asr)+20,Math.round(pt.maghrib)+45]],prio:4,buf:5,auto:()=>rd&&rd.pm?['ikhlas','falaq','nas'].every(k=>(rd.pm[k]||0)>=3):false})
   }
-  if(L.work!==false&&dow!==L.off){const ws=hm2m(L.workS),we=L.workE==='24:00'?1440:hm2m(L.workE);add({key:'work',sec:null,ic:'💼',t:'الدوام',det:'',s:ws,d:Math.max(30,we-ws),fixed:true,buf:0,soft:true})}
-  ;(UNI_SESS[date]||[]).forEach(([a,b],i)=>add({key:'lec:'+i,sec:'index',ic:'🎓',t:'محاضرة مباشرة',det:'حسب جدول الجامعة',link:'index.html',s:hm2m(a),d:hm2m(b)-hm2m(a),fixed:true,buf:5}))
-  add({key:'uni',sec:'index',ic:'📚',t:'مذاكرة الجامعة',det:'من «الجامعة»: أقرب فصل ما خلصته',link:'index.html',s:0,d:P.uniLen,win:[W('09:30','12:30'),W('16:30','20:00')],prio:5})
+  if(L.work!==false&&dow!==L.off){const ws=hm2m(L.workS),we=L.workE==='24:00'?1440:hm2m(L.workE);add({key:'work',sec:null,ic:'💼',t:'الدوام',det:'',s:ws,d:Math.max(30,we-ws),recDur:Math.max(30,we-ws),fixed:true,buf:0,soft:true})}
+  ;(UNI_SESS[date]||[]).forEach(([a,b],i)=>add({key:'lec:'+i,sec:'index',ic:'🎓',t:'محاضرة مباشرة',det:'حسب جدول الجامعة',link:'index.html',s:hm2m(a),d:hm2m(b)-hm2m(a),recDur:hm2m(b)-hm2m(a),fixed:true,buf:5}))
+  add({key:'uni',sec:'index',ic:'📚',t:'مذاكرة الجامعة',det:'من «الجامعة»: أقرب فصل ما خلصته',link:'index.html',s:0,d:P.uniLen,recDur:P.uniLen,win:[W('09:30','12:30'),W('16:30','20:00')],prio:5})
 
   let di=fitDays().indexOf(dow),catchup=false
   if(di<0&&!fast&&isT){const m=missedTrain();if(m!=null){di=m;catchup=true}}
@@ -435,37 +458,98 @@ function genBlocks(date,O){
     const gm=L.gymM||105,A=P.travel+gm,nm=FIT_NAMES[di]||'تمرين'
     const win=fast?[[Math.round(pt.maghrib)+40,Math.round(pt.maghrib)+160]]:[W(P.gymWin[0],P.gymWin[1]),[wake+60,1320]]
     const lim=(L.work!==false&&dow!==L.off)?{latestEnd:hm2m(L.workS)-P.ret-10}:null
-    add({key:'gymA',sec:'fitness',ic:'🏋️',t:(catchup?'تمرين تعويضي: ':'تمرين: ')+nm,det:(catchup?'فاتك التمرين: عوّضه اليوم · ':'')+'الطريق '+P.travel+' د + الجلسة '+gm+' د'+(fast?' · بعد الإفطار':''),link:'fitness.html',s:0,d:A,win,prio:1,lim,auto:()=>X.fit.log.length>0})
-    add({key:'gymB',sec:'fitness',ic:'🚿',t:'رجوع واستحمام',det:'بعد التمرين: وجبة بروتين',link:'fitness.html',s:0,d:P.ret,after:'gymA',prio:2,auto:()=>X.fit.log.length>0})
+    add({key:'gymA',sec:'fitness',ic:'🏋️',t:(catchup?'تمرين تعويضي: ':'تمرين: ')+nm,det:(catchup?'فاتك التمرين: عوّضه اليوم · ':'')+'الطريق '+P.travel+' د + الجلسة '+gm+' د'+(fast?' · بعد الإفطار':''),link:'fitness.html',s:0,d:A,recDur:A,win,prio:1,lim,auto:()=>X.fit.log.length>0})
+    add({key:'gymB',sec:'fitness',ic:'🚿',t:'رجوع واستحمام',det:'بعد التمرين: وجبة بروتين',link:'fitness.html',s:0,d:P.ret,recDur:P.ret,after:'gymA',prio:2,auto:()=>X.fit.log.length>0})
   }
   const nl=m=>isT?X.nut.log.some(l=>l.meal===m):false
   if(fast){
-    add({key:'meal:الفطور',sec:'nutrition',ic:'🌙',t:'السحور',det:'قبل الفجر: بروتين ونشويات بطيئة. يخلص قبل الأذان',link:'nutrition.html',s:Math.round(pt.fajr)-45,d:20,fixed:true,auto:()=>nl('الفطور')})
-    add({key:'meal:الغداء',sec:'nutrition',ic:'🍽️',t:'الإفطار',det:'ماء وتمر ثم الوجبة',link:'nutrition.html',s:0,d:35,win:[[Math.round(pt.maghrib)+25,Math.round(pt.maghrib)+50]],fb:[[Math.round(pt.maghrib)+15,Math.round(pt.maghrib)+90]],prio:3,auto:()=>nl('الغداء')})
-    add({key:'meal:العشاء',sec:'nutrition',ic:'🍽️',t:'بعد الإفطار',det:'وجبة ثانية خفيفة',link:'nutrition.html',s:0,d:30,win:[[Math.round(pt.isha)+10,Math.round(pt.isha)+120]],fb:[[Math.round(pt.isha),Math.round(pt.isha)+200]],prio:4,auto:()=>nl('العشاء')})
+    add({key:'meal:الفطور',sec:'nutrition',ic:'🌙',t:'السحور',det:'قبل الفجر: بروتين ونشويات بطيئة. يخلص قبل الأذان',link:'nutrition.html',s:Math.round(pt.fajr)-45,d:20,recDur:20,fixed:true,auto:()=>nl('الفطور')})
+    add({key:'meal:الغداء',sec:'nutrition',ic:'🍽️',t:'الإفطار',det:'ماء وتمر ثم الوجبة',link:'nutrition.html',s:0,d:35,recDur:35,win:[[Math.round(pt.maghrib)+25,Math.round(pt.maghrib)+50]],fb:[[Math.round(pt.maghrib)+15,Math.round(pt.maghrib)+90]],prio:3,auto:()=>nl('الغداء')})
+    add({key:'meal:العشاء',sec:'nutrition',ic:'🍽️',t:'بعد الإفطار',det:'وجبة ثانية خفيفة',link:'nutrition.html',s:0,d:30,recDur:30,win:[[Math.round(pt.isha)+10,Math.round(pt.isha)+120]],fb:[[Math.round(pt.isha),Math.round(pt.isha)+200]],prio:4,auto:()=>nl('العشاء')})
   }else{
-    add({key:'meal:الفطور',sec:'nutrition',ic:'🍳',t:'الفطور',det:'من «الغذاء ← اليوم»',link:'nutrition.html',s:0,d:25,win:[[wake+20,wake+150]],fb:[[wake+10,wake+240]],prio:3,auto:()=>nl('الفطور')})
-    add({key:'meal:الغداء',sec:'nutrition',ic:'🍽️',t:'الغداء',det:'من «الغذاء ← اليوم»'+(di>=0?' · قبل التمرين بساعة تقريباً':''),link:'nutrition.html',s:0,d:35,win:[W('12:00','14:30'),W('10:30','16:30')],fb:[W('10:00','17:00')],prio:3,auto:()=>nl('الغداء')})
-    if(di>=0)add({key:'meal:سناك',sec:'nutrition',ic:'🥤',t:'وجبة بعد التمرين',det:'بروتين + نشويات',link:'nutrition.html',s:0,d:20,after:'gymB',prio:4,auto:()=>nl('سناك')})
-    add({key:'meal:العشاء',sec:'nutrition',ic:'🍽️',t:'العشاء',det:'من «الغذاء ← اليوم»',link:'nutrition.html',s:0,d:35,win:[W('18:30','21:30'),W('17:30','22:30')],fb:[W('17:00','23:00')],prio:4,auto:()=>nl('العشاء')})
+    add({key:'meal:الفطور',sec:'nutrition',ic:'🍳',t:'الفطور',det:'من «الغذاء ← اليوم»',link:'nutrition.html',s:0,d:25,recDur:25,win:[[wake+20,wake+150]],fb:[[wake+10,wake+240]],prio:3,auto:()=>nl('الفطور')})
+    add({key:'meal:الغداء',sec:'nutrition',ic:'🍽️',t:'الغداء',det:'من «الغذاء ← اليوم»'+(di>=0?' · قبل التمرين بساعة تقريباً':''),link:'nutrition.html',s:0,d:35,recDur:35,win:[W('12:00','14:30'),W('10:30','16:30')],fb:[W('10:00','17:00')],prio:3,auto:()=>nl('الغداء')})
+    if(di>=0)add({key:'meal:سناك',sec:'nutrition',ic:'🥤',t:'وجبة بعد التمرين',det:'بروتين + نشويات',link:'nutrition.html',s:0,d:20,recDur:20,after:'gymB',prio:4,auto:()=>nl('سناك')})
+    add({key:'meal:العشاء',sec:'nutrition',ic:'🍽️',t:'العشاء',det:'من «الغذاء ← اليوم»',link:'nutrition.html',s:0,d:35,recDur:35,win:[W('18:30','21:30'),W('17:30','22:30')],fb:[W('17:00','23:00')],prio:4,auto:()=>nl('العشاء')})
   }
   const tj=tripIdx(date)
   if(tj>=0){
-    add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق: رحلة '+(tj+1),det:'من «الغذاء ← التسوق»',link:'nutrition.html#shop',s:0,d:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})
-    if(P.cook&&tj<=1)add({key:'cook',sec:'nutrition',ic:'🍳',t:'تحضير وطبخ',det:'اطبخ وقسّم الأكياس',link:'nutrition.html',s:0,d:45,win:[W('17:00','19:30'),W('14:00','17:00')],prio:5})
+    add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق: رحلة '+(tj+1),det:'من «الغذاء ← التسوق»',link:'nutrition.html#shop',s:0,d:75,recDur:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})
+    if(P.cook&&tj<=1)add({key:'cook',sec:'nutrition',ic:'🍳',t:'تحضير وطبخ',det:'اطبخ وقسّم الأكياس',link:'nutrition.html',s:0,d:45,recDur:45,win:[W('17:00','19:30'),W('14:00','17:00')],prio:5})
   }
-  if(tj<0&&isT){const late=shopLate();if(late)add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق (متأخر من '+DAYS[dowOf(late)]+')',det:'فاتتك رحلة التسوق',link:'nutrition.html#shop',s:0,d:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})}
+  if(tj<0&&isT){const late=shopLate();if(late)add({key:'shop',sec:'nutrition',ic:'🛒',t:'تسوق (متأخر من '+DAYS[dowOf(late)]+')',det:'فاتتك رحلة التسوق',link:'nutrition.html#shop',s:0,d:75,recDur:75,win:[W('10:00','13:30'),W('16:00','19:00')],prio:3,auto:()=>X.nut.buys.length>0})}
 
   const nT=Math.max(0,Math.min(3,P.techN)),picks=nT?techPicks(date,nT):[],tmN={};X.tech.sess.forEach(q=>{tmN[q.node]=(tmN[q.node]||0)+(q.min||0)})
   for(let i=0;i<nT;i++){
     let pk=picks[i]||picks[0]||null;const ovn=(O['tech:'+i]||{}).node
     if(ovn){const nn=X.tech.nodes.find(q=>q.id===ovn);if(nn)pk={x:nn,never:false,stale:0,swap:true}}
     const nd=pk?pk.x:null,cp=nd&&nd.cps?nd.cps.find(c=>!c.d):null,why=!pk?'':pk.swap?'اخترته أنت':pk.never?'ما أخذته من قبل':'آخر مرة قبل '+pk.stale+' يوم'
-    add({key:'tech:'+i,sec:'tech',ic:'🛠️',t:'تقنية'+(nd?': '+nd.t:''),det:nd?why+(cp?' · ابدأ بـ: '+cp.t:''):'اختر تركيزك من «التقنية»',link:nd?'tech.html#node-'+nd.id:'tech.html',node:nd?nd.id:null,s:0,d:P.techLen,win:[W('09:00','13:30'),W('15:00','21:30')],prio:5,auto:()=>Object.values(tmN).reduce((a,x)=>a+x,0)>=(i+1)*P.techLen*0.6})
+    add({key:'tech:'+i,sec:'tech',ic:'🛠️',t:'تقنية'+(nd?': '+nd.t:''),det:nd?why+(cp?' · ابدأ بـ: '+cp.t:''):'اختر تركيزك من «التقنية»',link:nd?'tech.html#node-'+nd.id:'tech.html',node:nd?nd.id:null,s:0,d:P.techLen,recDur:P.techLen,win:[W('09:00','13:30'),W('15:00','21:30')],prio:5,auto:()=>Object.values(tmN).reduce((a,x)=>a+x,0)>=(i+1)*P.techLen*0.6})
   }
-  ;(P.custom||[]).forEach(c=>{if(c.days&&c.days.length&&!c.days.includes(dow))return;add({key:'cu:'+c.id,sec:null,ic:c.ic||'⭐',t:c.t,det:c.det||'',s:0,d:c.d,win:[W(c.a,c.z)],fb:[W(c.a,'23:30')],prio:6})})
-  if(P.fin)add({key:'fin',sec:'finance',ic:'💰',t:'سجّل مصروفاتك',det:'5–10 دقايق',link:'finance.html',s:0,d:10,win:[W('20:30','22:30')],fb:[W('17:00','23:30')],prio:8,auto:()=>X.fin.tx.length>0})
+  ;(P.custom||[]).forEach(c=>{if(c.days&&c.days.length&&!c.days.includes(dow))return;add({key:'cu:'+c.id,sec:null,ic:c.ic||'⭐',t:c.t,det:c.det||'',s:0,d:c.d,recDur:c.d,win:[W(c.a,c.z)],fb:[W(c.a,'23:30')],prio:6})})
+  if(P.fin)add({key:'fin',sec:'finance',ic:'💰',t:'سجّل مصروفاتك',det:'5–10 دقايق',link:'finance.html',s:0,d:10,recDur:10,win:[W('20:30','22:30')],fb:[W('17:00','23:30')],prio:8,auto:()=>X.fin.tx.length>0})
   return B
+}
+
+/* ===== الشفل: توليد توزيعات مختلفة للمرن فقط مع بقاء الثابت ثابتاً ===== */
+const shuffleSeedByDate={}
+function seededRand(seed){
+  let s=(seed%2147483647)||1
+  return ()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}
+}
+function shuffleDayOrder(date){
+  const curSeed=(shuffleSeedByDate[date]||0)+1
+  shuffleSeedByDate[date]=curSeed
+  const rng=seededRand(dnOf(date)*97+curSeed*31)
+  const L=LIFE(), wake=hm2m(L.wake), bed=hm2m(L.bed), bedAbs=bed<wake?bed+1440:bed
+  const rec=ovrRec(date)||{o:{},adhoc:[],pins:[]}
+  const base=genBlocks(date,rec.o||{})
+  const flex=base.filter(b=>!(rec.o&&rec.o[b.key]&&rec.o[b.key].skip)&&!b.fixed)
+  const fixedBlocks=base.filter(b=>!(rec.o&&rec.o[b.key]&&rec.o[b.key].skip)&&b.fixed)
+  ;(rec.pins||[]).forEach(pn=>{
+    const o=(rec.o||{})['pin:'+pn.id]||{}
+    if(o.skip)return
+    if(o.start!=null){fixedBlocks.push({key:'pin:'+pn.id,s:o.start,d:o.dur||pn.d,buf:PS().buf})}
+    else flex.push({key:'pin:'+pn.id,s:0,d:o.dur||pn.d,win:[W('09:00','13:30'),W('15:00','21:30')],fb:[[wake+60,bedAbs-pn.d-60]],prio:4,buf:PS().buf})
+  })
+  ;(rec.adhoc||[]).forEach(a=>{
+    fixedBlocks.push({key:'ad:'+a.id,s:a.s,d:a.d,buf:5})
+  })
+
+  const occupied=[{s:-200,d:wake+200,sleep:true,buf:0},{s:bedAbs,d:300,sleep:true,buf:0},...fixedBlocks]
+  const bufOf=p=>p.sleep?0:(p.buf==null?5:p.buf)
+  const fits=(s,d,buf,b)=>occupied.every(p=>(p.soft&&b&&b.ignoreSoft)||!(s<p.s+p.d+Math.max(buf,bufOf(p))&&s+d+Math.max(buf,bufOf(p))>p.s))
+
+  // ترتيب عشوائي مضبوط للمرن لإخراج ترتيب جديد في كل ضغطة شفل
+  const ordered=flex.slice().sort((a,b)=>(a.prio||9)-(b.prio||9)+((rng()-0.5)*5))
+  ovrEdit(date,r=>{
+    ordered.forEach(b=>{
+      const wins=b.win&&b.win.length?b.win:[[wake+30,bedAbs-b.d-45]]
+      const chosenWin=wins[Math.floor(rng()*wins.length)]
+      const [wa,wz]=chosenWin
+      const candidates=[]
+      for(let t=wa;t<=wz;t+=5){
+        if(b.lim&&b.lim.latestEnd!=null&&t+b.d>b.lim.latestEnd)continue
+        if(fits(t,b.d,b.buf,b))candidates.push(t)
+      }
+      let picked=null
+      if(candidates.length){
+        picked=candidates[Math.floor(rng()*candidates.length)]
+      }else{
+        const fb=[]
+        for(let t=wake+30;t<=bedAbs-b.d-20;t+=10){
+          if(b.lim&&b.lim.latestEnd!=null&&t+b.d>b.lim.latestEnd)continue
+          if(fits(t,b.d,0,b))fb.push(t)
+        }
+        if(fb.length)picked=fb[Math.floor(rng()*fb.length)]
+      }
+      if(picked!=null){
+        r.o[b.key]=Object.assign(r.o[b.key]||{},{skip:false,start:picked})
+        occupied.push({s:picked,d:b.d,buf:b.buf,soft:b.soft})
+      }
+    })
+  })
+  toast('شفل رقم #'+curSeed+' — شوف الترتيب والتقييم ✓')
 }
 
 function planDay(date){
@@ -480,8 +564,8 @@ function planDay(date){
     all.push(b)
   })
   const PINW={tech:[W('09:00','13:30'),W('15:00','21:30')],uni:[W('09:30','12:30'),W('16:30','20:00')],fin:[W('20:30','22:30')],cook:[W('17:00','19:30')],shop:[W('10:00','13:30'),W('16:00','19:00')],cu:[W('10:00','21:00')]}
-  ;(rec.pins||[]).forEach(pn=>{const o=O['pin:'+pn.id]||{};if(o.skip)return;const b={key:'pin:'+pn.id,kind:pn.kind,sec:pn.sec,ic:pn.ic,t:pn.t,det:(pn.det||'')+' · منقول',link:pn.link,node:pn.node,s:0,d:o.dur||pn.d,win:PINW[pn.kind]||PINW.tech,fb:[[wake+60,bedAbs-pn.d-60]],prio:4,buf:PS().buf,pinned:true};if(o.start!=null){b.s=o.start;b.fixed=true;b.manual=true}if(o.done!==undefined)b.force=o.done;all.push(b)})
-  ;(rec.adhoc||[]).forEach(a=>all.push({key:'ad:'+a.id,sec:null,ic:a.ic||'⚡',t:a.t,det:a.det||'',s:a.s,d:a.d,fixed:true,adhoc:true,buf:5,force:O['ad:'+a.id]?O['ad:'+a.id].done:undefined}))
+  ;(rec.pins||[]).forEach(pn=>{const o=O['pin:'+pn.id]||{};if(o.skip)return;const b={key:'pin:'+pn.id,kind:pn.kind,sec:pn.sec,ic:pn.ic,t:pn.t,det:(pn.det||'')+' · منقول',link:pn.link,node:pn.node,s:0,d:o.dur||pn.d,recDur:pn.d,win:PINW[pn.kind]||PINW.tech,fb:[[wake+60,bedAbs-pn.d-60]],prio:4,buf:PS().buf,pinned:true};if(o.start!=null){b.s=o.start;b.fixed=true;b.manual=true}if(o.done!==undefined)b.force=o.done;all.push(b)})
+  ;(rec.adhoc||[]).forEach(a=>all.push({key:'ad:'+a.id,sec:null,ic:a.ic||'⚡',t:a.t,det:a.det||'',s:a.s,d:a.d,recDur:a.d,fixed:true,adhoc:true,buf:5,force:O['ad:'+a.id]?O['ad:'+a.id].done:undefined}))
   const placed=[{s:-200,d:wake+200,sleep:true,buf:0},{s:bedAbs,d:300,sleep:true,buf:0}]
   all.filter(b=>b.fixed).forEach(b=>placed.push(b))
   const bufOf=p=>p.sleep?0:(p.buf==null?5:p.buf)
@@ -512,7 +596,7 @@ function planDay(date){
   })
   const out=all.filter(b=>b.s!=null&&!b.unplaced&&!b.dropped)
   if(date>todayStr())all.forEach(b=>{if(b.node&&!b.unplaced)SIM[b.node]=date})
-  out.push({key:'sleep',sec:null,ic:'🌙',t:'النوم',det:'الهدف 6–7 ساعات',s:bedAbs,d:30,fixed:true,sleepMark:true})
+  out.push({key:'sleep',sec:null,ic:'🌙',t:'النوم',det:'الهدف 6–7 ساعات',s:bedAbs,d:30,recDur:30,fixed:true,sleepMark:true})
   out.sort((a,b)=>a.s-b.s||(a.fixed?-1:1))
   out.forEach(b=>{b.done=b.force!==undefined?!!b.force:!!(b.mdone||(typeof b.auto==='function'&&b.auto()))})
   return {date,blocks:out,unplaced,wake,bedAbs}
@@ -525,7 +609,6 @@ function evaluateDayOrder(P){
   let penalty=0
   const active=P.blocks.filter(b=>!b.sleepMark).slice().sort((a,b)=>a.s-b.s)
 
-  // 1. تداخل أو تقارب شديد بين البلوكات
   for(let i=0;i<active.length-1;i++){
     const a=active[i], b=active[i+1]
     if(a.soft||b.soft)continue
@@ -535,11 +618,10 @@ function evaluateDayOrder(P){
       reasons.push(`تداخل بين «${a.t}» و«${b.t}» (${Math.abs(gap)} دقيقة).`)
     }else if(gap<PS().buf){
       penalty+=10
-      reasons.push(`الفاصل بين «${a.t}» و«${b.t}» قصير (${gap} د فقط، المفضّل ${PS().buf} د).`)
+      reasons.push(`الفاصل بين «${a.t}» و«${b.t}» قصير (${gap} د فقط، المنصوح به ${PS().buf} د).`)
     }
   }
 
-  // 2. البلوكات المحرّكة يدوياً خارج نافذتها المفضّلة أو قريبة من النوم
   active.forEach(b=>{
     if(b.s+b.d>P.bedAbs){
       penalty+=18
@@ -550,7 +632,7 @@ function evaluateDayOrder(P){
       if(!inWin){
         penalty+=12
         const [ws,we]=b.win[0]
-        reasons.push(`«${b.t}» موضوع الساعة ${tmS(b.s)} خارج وقته المفضّل (${tmS(ws)}–${tmS(we)}).`)
+        reasons.push(`«${b.t}» الساعة ${tmS(b.s)} خارج وقته المنصوح به (${tmS(ws)}–${tmS(we)}).`)
       }
     }
     if(b.key==='gymA'&&b.s+b.d>P.bedAbs-90){
@@ -559,7 +641,6 @@ function evaluateDayOrder(P){
     }
   })
 
-  // 3. وجبة قريبة جداً من التمرين (أقل من 35 دقيقة قبل أو بعد بداية/نهاية الجلسة)
   const gym=active.find(b=>b.key==='gymA')
   if(gym){
     active.filter(b=>b.key.indexOf('meal:')===0&&b.key!=='meal:سناك').forEach(m=>{
@@ -571,14 +652,13 @@ function evaluateDayOrder(P){
     })
   }
 
-  // 4. بلوكات لم تجد وقتاً
   if(P.unplaced&&P.unplaced.length){
     penalty+=P.unplaced.length*15
     reasons.push(`يوجد ${P.unplaced.length} بلوك لم يجد وقتاً تلقائياً (${P.unplaced.map(x=>x.t).join('، ')}).`)
   }
 
   const score=Math.max(0,Math.min(100,100-penalty))
-  if(score>=85)return {score,level:'good',label:'ممتاز',reasons:reasons.length?reasons:['التوزيع مريح ومتوافق مع أوقاتك المفضّلة.']}
+  if(score>=85)return {score,level:'good',label:'ممتاز',reasons:reasons.length?reasons:['التوزيع مريح ومتوافق مع الأوقات والمدد المنصوح بها.']}
   if(score>=65)return {score,level:'mid',label:'متوسط (يمشي)',reasons}
   return {score,level:'bad',label:'غير مفضّل',reasons}
 }
@@ -614,14 +694,39 @@ const tmS=m=>t12(m2hm(((Math.round(m)%1440)+1440)%1440))
 const dur=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?h+' س'+(m%60?' '+m%60+' د':''):m+' د'}
 const col=b=>b.sec?SECS[b.sec].c:(b.adhoc?'#ff7a6e':'#6f6b93')
 
+function gapIndicator(prevB,nextB){
+  if(!prevB||!nextB||prevB.sleepMark||nextB.sleepMark)return ''
+  const gap=nextB.s-(prevB.s+prevB.d)
+  const req=PS().buf
+  if(gap<0){
+    return `<div class="gap-sep overlap">⛔ تداخل ${Math.abs(gap)} د (${tmS(nextB.s)} قبل نهاية «${esc(prevB.t)}» ${tmS(prevB.s+prevB.d)})</div>`
+  }
+  if(gap===0){
+    return `<div class="gap-sep touch">⚡ فرق 0 د — متلاصق مباشرة (${tmS(prevB.s+prevB.d)} ← ${tmS(nextB.s)})</div>`
+  }
+  if(gap<req){
+    return `<div class="gap-sep tight">⚠️ فرق ${gap} د فقط (المنصوح به ≥ ${req} د بين البلوكات)</div>`
+  }
+  return `<div class="gap-sep ok">⏱️ فرق ${gap} د (${tmS(prevB.s+prevB.d)} → ${tmS(nextB.s)})</div>`
+}
+
 function blockRow(b,date,now,draggable=false){
   const isT=date===todayStr(),cur=isT&&now>=b.s&&now<b.s+b.d,past=isT&&now>=b.s+b.d
-  const tags=[b.adhoc?'<span class="tag warn">طارئ</span>':'',b.manual?'<span class="tag">محرَّك</span>':'',b.moved?'<span class="tag mid">خارج وقته المفضّل</span>':'',b.done?'<span class="tag ok">تم ✓</span>':''].join('')
+  const isFix=b.fixed&&!b.manual&&!b.adhoc&&!b.pinned
+  const tags=[
+    isFix?'<span class="tag">🔒 ثابت</span>':'',
+    b.adhoc?'<span class="tag warn">طارئ / مضاف</span>':'',
+    b.manual?'<span class="tag">محرَّك</span>':'',
+    b.moved?'<span class="tag mid">خارج المقترح</span>':'',
+    b.done?'<span class="tag ok">تم ✓</span>':''
+  ].join('')
+  const rec=recommendedSpec(b,PS())
+  const recLine=(!b.sleepMark)?`<div class="b-rec"><span>💡 المنصوح به: <b>${dur(rec.recDur)}</b></span>${rec.recWinTxt?`<span>· يفضّل: <b>${esc(rec.recWinTxt)}</b></span>`:''}</div>`:''
   const canDrag=draggable&&!b.sleepMark&&b.key!=='sleep'
   return `<div class="blk ${cur?'isnow':''} ${past&&!cur?'past':''} ${b.done?'bdone':''}" style="--c:${col(b)}" data-act="blk" data-id="${b.key}" ${canDrag?`data-drag-key="${b.key}" data-start="${b.s}" data-dur="${b.d}"`:''}>
     ${canDrag?`<span class="drag-h" title="اسحب لتحريك البلوك" data-drag-handle="${b.key}">⋮⋮</span>`:''}
     <div class="bt"><b class="num">${tmS(b.s)}</b><small>${dur(b.d)}</small></div>
-    <div class="bm"><div class="bn">${b.ic} ${esc(b.t)} ${tags}</div>${b.det?`<div class="bd">${esc(b.det)}</div>`:''}</div>
+    <div class="bm"><div class="bn">${b.ic} ${esc(b.t)} ${tags}</div>${b.det?`<div class="bd">${esc(b.det)}</div>`:''}${recLine}</div>
   </div>`
 }
 function viewNow(){
@@ -655,7 +760,11 @@ function viewDay(){
   const ev=evaluateDayOrder(P)
   const badgeCls=ev.level==='good'?'ok':ev.level==='mid'?'mid':'warn'
   const hasManual=P.blocks.some(b=>b.manual)
-  return `<div class="sec-h"><h2>الجدول</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-act="calSend">📅 رزنامة</button><button class="btn sm" data-act="copyDay">📋</button><button class="btn sm gold" data-act="adhoc">+ بلوك</button></div></div>
+  const tlHtml=P.blocks.map((b,idx)=>{
+    const prev=idx>0?P.blocks[idx-1]:null
+    return gapIndicator(prev,b)+blockRow(b,d,now,true)
+  }).join('')
+  return `<div class="sec-h"><h2>الجدول</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-act="shuffleDay">🔀 شفل</button><button class="btn sm gold" data-act="addStudy">+ مذاكرة إضافية</button><button class="btn sm" data-act="adhoc">+ بلوك</button><button class="btn sm" data-act="copyDay">📋</button><button class="btn sm" data-act="calSend">📅</button></div></div>
    <div class="seg" style="margin-bottom:12px">${chips}</div>
    <div class="rank-card ${ev.level}">
      <div class="rank-top">
@@ -665,11 +774,11 @@ function viewDay(){
        </div>
      </div>
      <ul class="rank-reasons">${ev.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-     <div class="faint" style="font-size:11px">اسحب البلوكة من مقبض <b>⋮⋮</b> لأي مكان تحتاجه، أو اضغط عليها لتحديد «من كم إلى كم». التقييم يعلّمك فقط والقرار بيدك.</div>
+     <div class="faint" style="font-size:11px">اسحب البلوكة من مقبض <b>⋮⋮</b> لأي مكان، أو اضغط «🔀 شفل» لتجربة ترتيب مختلف، أو اضغط البلوكة لتعديل وقتها/إزالتها.</div>
    </div>
    <div class="note" style="margin:0 0 10px">${DAYS[dowOf(d)]} ${fmtD(d)} · ${hStr(d)} · النوم ${tmS(P.bedAbs)} · القيام ${tmS(P.wake)}</div>
-   <div class="plegend">${legend}<span class="plg"><i style="background:#ff7a6e"></i>طارئ</span></div>
-   <div class="ptl" id="day-tl">${P.blocks.map(b=>blockRow(b,d,now,true)).join('')}</div>`
+   <div class="plegend">${legend}<span class="plg"><i style="background:#ff7a6e"></i>طارئ / إضافي</span></div>
+   <div class="ptl" id="day-tl">${tlHtml}</div>`
 }
 function viewFree(){
   const t=todayStr(),P=PLAN[t];if(!P)return ''
@@ -716,7 +825,6 @@ function bindDragAndDrop(){
   const tl=$('#day-tl'); if(!tl)return
   const rows=[...tl.querySelectorAll('.blk[data-drag-key]')]
 
-  // دعم السحب عبر اللمس والماوس على المقبض ⋮⋮ أو الضغط المطوّل
   rows.forEach(row=>{
     const handle=row.querySelector('[data-drag-handle]')
     const key=row.dataset.dragKey
@@ -753,7 +861,8 @@ function bindDragAndDrop(){
           dragState.pos=above?'above':'below'
           over.classList.add(above?'drop-above':'drop-below')
           const baseS=+over.dataset.start||0, baseD=+over.dataset.dur||30, myD=+row.dataset.dur||30
-          dragState.previewStart=above?Math.max(0,baseS-myD-5):baseS+baseD+5
+          const buf=PS().buf||0
+          dragState.previewStart=above?Math.max(0,baseS-myD-buf):baseS+baseD+buf
           if(gh)gh.textContent='↕ '+row.querySelector('.bn').textContent.trim()+' → '+tmS(dragState.previewStart)
         }else{
           dragState.pos=null; dragState.previewStart=null
@@ -842,22 +951,23 @@ function forcePlaceNow(key){
   toast('نزلته الساعة '+tmS(cur)+' ✓')
 }
 function suggestedHint(b){
-  if(!b.win||!b.win.length)return ''
-  const [ws,we]=b.win[0]
-  return `الوقت المقترح: ${tmS(ws)} – ${tmS(we)}`
+  const rec=recommendedSpec(b,PS())
+  const parts=['المدة المنصوح بها: '+dur(rec.recDur)]
+  if(rec.recWinTxt)parts.push('الوقت المفضّل: '+rec.recWinTxt)
+  return parts.join(' · ')
 }
 function blockDialog(key){
   const d=$('#pf'),date=ds(),b=findBlock(key,date);if(!b||b.sleepMark)return
   const sec=b.sec?SECS[b.sec]:null,isFix=b.fixed&&!b.manual&&!b.adhoc&&!b.pinned
   const mv=/^(tech:|uni$|fin$|cook$|shop$|pin:|cu:)/.test(b.key)&&!isFix,tech=/^tech:/.test(b.key)
   const sug=suggestedHint(b)
-  d.innerHTML=`<div class="dlg-t">${b.ic} ${esc(b.t)}</div><div class="dlg-s">${DAYS[dowOf(date)]} ${fmtD(date)} · ${tmS(b.s)} → ${tmS(b.s+b.d)} (${dur(b.d)})${sug?' · <b>'+sug+'</b>':''}</div>
+  d.innerHTML=`<div class="dlg-t">${b.ic} ${esc(b.t)}</div><div class="dlg-s">${DAYS[dowOf(date)]} ${fmtD(date)} · ${tmS(b.s)} → ${tmS(b.s+b.d)} (${dur(b.d)})<br><b>💡 ${esc(sug)}</b></div>
    ${b.det?`<div class="note" style="margin:0 0 10px">${esc(b.det)}</div>`:''}
-   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${isFix?'<span class="tag">ثابت</span>':b.manual?'<span class="tag warn">محرَّك يدوياً</span>':'<span class="tag ok">مرن: ينزاح لحاله</span>'}${b.pinned?'<span class="tag">منقول من يوم ثاني</span>':''}${b.moved?'<span class="tag mid">خارج وقته المفضّل</span>':''}${b.done?'<span class="tag ok">تم ✓</span>':''}</div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${isFix?'<span class="tag">🔒 ثابت</span>':b.manual?'<span class="tag warn">محرَّك يدوياً</span>':'<span class="tag ok">مرن: ينزاح لحاله</span>'}${b.pinned?'<span class="tag">منقول من يوم ثاني</span>':''}${b.moved?'<span class="tag mid">خارج المقترح</span>':''}${b.done?'<span class="tag ok">تم ✓</span>':''}</div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     ${b.link?`<a class="btn pri" href="${b.link}" style="text-decoration:none">افتح ${sec?sec.n:''}</a>`:''}
     <button class="btn" data-act="done" data-id="${b.key}">${b.done?'↩ مو تم':'✓ تم'}</button>
-    ${b.adhoc?`<button class="btn" data-act="adDel" data-id="${b.key}">احذف</button>`:`<button class="btn" data-act="skip" data-id="${b.key}">تخطّى اليوم</button>`}
+    ${b.adhoc?`<button class="btn" data-act="adDel" data-id="${b.key}">احذف</button>`:`<button class="btn" data-act="skip" data-id="${b.key}">أزل/تخطّى اليوم</button>`}
    </div>
    ${!isFix?`<div class="note" style="margin:12px 0 6px">تحديد الوقت (من كم لكم) أو الإزاحة:</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm pri" data-act="rangeEdit" data-id="${b.key}">من كم لكم…</button><button class="btn sm" data-act="shift" data-id="${b.key}|-30">−30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|15">+15 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|30">+30 د</button><button class="btn sm" data-act="shift" data-id="${b.key}|60">+ساعة</button><button class="btn sm" data-act="moveTo" data-id="${b.key}">وقت محدد…</button><button class="btn sm" data-act="dur" data-id="${b.key}">المدة (${b.d} د)…</button>${b.manual?`<button class="btn sm" data-act="auto" data-id="${b.key}">رجّعه تلقائي</button>`:''}</div>`:`<div class="note" style="margin:12px 0 0">هذا موعد ثابت. ما ينحرّك، وغيره هو اللي يتحرّك حواليه.</div>`}
    ${mv?`<div class="note" style="margin:12px 0 6px">ما قدرت اليوم؟ انقله:</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="mv" data-id="${b.key}|1">لبكرة</button><button class="btn sm" data-act="mv" data-id="${b.key}|2">لبعد بكرة</button><button class="btn sm" data-act="mvPick" data-id="${b.key}">يوم ثاني…</button></div>`:''}
@@ -870,7 +980,7 @@ function formRangeEdit(key){
   const sug=suggestedHint(b)
   openForm({
     title:'من كم لكم؟',
-    sub:esc(b.t)+(sug?' · '+sug:''),
+    sub:esc(b.t)+'<br><b>'+esc(sug)+'</b>',
     fields:[
       {name:'s',label:'من الساعة (البداية)',type:'time',value:m2hm(b.s)},
       {name:'e',label:'إلى الساعة (النهاية)',type:'time',value:m2hm(b.s+b.d)}
@@ -891,6 +1001,32 @@ function formRangeEdit(key){
     }
   })
 }
+function formAddStudy(){
+  const P=PS(), date=ds(), planObj=PLAN[date]
+  const free=planObj?freeWindows(planObj,date===todayStr()?nowM():planObj.wake):[]
+  const defStart=free.length?free[0].s:hm2m('17:00')
+  openForm({
+    title:'📚 إضافة بلوك مذاكرة',
+    sub:'المنصوح به لجلسة المذاكرة: <b>'+dur(P.uniLen)+'</b>. تقدر تضيف مذاكرة إضافية أو ثانوية أو مادة اختبار نهائي وتعدّل وقتها.',
+    fields:[
+      {name:'t',label:'اسم / نوع المذاكرة',value:'مذاكرة إضافية',ph:'مثلاً: مذاكرة ثانوية / اختبار قواعد البيانات'},
+      {name:'s',label:'يبدأ متى؟',type:'time',value:m2hm(defStart)},
+      {name:'d',label:'المدة (دقيقة)',type:'dec',value:String(P.uniLen),hint:'المنصوح به: '+P.uniLen+' دقيقة'},
+      {name:'ic',label:'الأيقونة',type:'select',value:'📚',options:[{v:'📚',l:'📚 مذاكرة إضافية'},{v:'📝',l:'📝 مذاكرة ثانوية'},{v:'🎯',l:'🎯 مراجعة نهائية'}]}
+    ],
+    submit:'أضف للجدول',
+    onSubmit:v=>{
+      if(!v.t.trim())return 'اكتب اسم المذاكرة'
+      const s=hm2m(v.s), dd=parseDec(v.d)
+      if(isNaN(s))return 'اختر وقت صحيح'
+      if(!(dd>=10&&dd<=480))return 'المدة بين 10 و480 دقيقة'
+      ovrEdit(date,r=>{
+        r.adhoc.push({id:uid(),t:v.t.trim(),det:'بلوك مذاكرة مضاف · المنصوح به '+P.uniLen+' د',s:s<hm2m(LIFE().wake)&&s<240?s+1440:s,d:Math.round(dd),ic:v.ic||'📚'})
+      })
+      toast('أضفت «'+v.t.trim()+'» ✓')
+    }
+  })
+}
 function moveDay(key,n){
   const date=ds(),b=findBlock(key,date);if(!b)return
   const target=addDays(date,n),k0=key.split(':')[0],kind=k0==='pin'?(b.kind||'tech'):k0
@@ -901,7 +1037,7 @@ function moveDay(key,n){
 }
 function formDur(key){
   const b=findBlock(key);if(!b)return
-  openForm({title:'المدة',sub:esc(b.t),fields:[{name:'d',label:'كم دقيقة؟',type:'dec',value:String(b.d)}],submit:'حفظ',onSubmit:v=>{
+  openForm({title:'المدة',sub:esc(b.t)+' · المنصوح به: <b>'+dur(b.recDur||b.d)+'</b>',fields:[{name:'d',label:'كم دقيقة؟',type:'dec',value:String(b.d)}],submit:'حفظ',onSubmit:v=>{
    const m=parseDec(v.d);if(!(m>=5&&m<=480))return 'المدة بين 5 و480 دقيقة'
    ovrEdit(ds(),r=>{if(b.adhoc){const a=r.adhoc.find(x=>'ad:'+x.id===key);if(a)a.d=Math.round(m)}else r.o[key]=Object.assign(r.o[key]||{},{dur:Math.round(m)})});toast('تم ✓')}})
 }
@@ -1047,10 +1183,10 @@ function showText(title,txt){
 function formAdhoc(start){
   const now=Math.ceil(nowM()/5)*5
   openForm({title:'⚡ إضافة بلوك',sub:'ينزل في الوقت اللي تحدده، والبلوكات المرنة تنزاح لحالها حواليه.',fields:[
-   {name:'t',label:'وش هو؟',value:'',ph:'مثلاً: تمرين / تقنية / مشوار / زيارة'},
+   {name:'t',label:'وش هو؟',value:'',ph:'مثلاً: مذاكرة إضافية / تمرين / تقنية / مشوار'},
    {name:'s',label:'يبدأ متى؟',type:'time',value:m2hm(start!=null?start:now)},
    {name:'d',label:'كم دقيقة؟',type:'dec',value:'60'},
-   {name:'ic',label:'نوعه',type:'select',value:'⚡',options:[{v:'⚡',l:'⚡ بلوك / طارئ'},{v:'🏋️',l:'🏋️ تمرين'},{v:'🛠️',l:'🛠️ تقنية'},{v:'📚',l:'📚 مذاكرة'},{v:'🚗',l:'🚗 مشوار'},{v:'👥',l:'👥 زيارة / ضيف'}]},
+   {name:'ic',label:'نوعه',type:'select',value:'⚡',options:[{v:'⚡',l:'⚡ بلوك / طارئ'},{v:'📚',l:'📚 مذاكرة إضافية'},{v:'📝',l:'📝 مذاكرة ثانوية'},{v:'🏋️',l:'🏋️ تمرين'},{v:'🛠️',l:'🛠️ تقنية'},{v:'🚗',l:'🚗 مشوار'},{v:'👥',l:'👥 زيارة / ضيف'}]},
    {name:'day',label:'أي يوم؟',type:'seg',value:String(ui.day),options:[{v:'0',l:'اليوم'},{v:'1',l:'بكرة'}]}
   ],submit:'نزّله',onSubmit:v=>{
    if(!v.t.trim())return 'اكتب وش هو';const s=hm2m(v.s),dd=parseDec(v.d);if(isNaN(s))return 'اختر الوقت';if(!(dd>=5&&dd<=600))return 'المدة بين 5 و600 دقيقة'
@@ -1072,7 +1208,7 @@ function formSetEdit(){
    {name:'pl',label:'وقت الصلاة بالمسجد (دقيقة)',type:'dec',value:String(P.prayLen)},
    {name:'g1',label:'التمرين: أبكر وقت أبدأ الطريق',type:'time',value:P.gymWin[0]},{name:'g2',label:'التمرين: آخر وقت أبدأ الطريق',type:'time',value:P.gymWin[1]},
    {name:'tn',label:'جلسات التقنية باليوم',type:'select',value:String(P.techN),options:[0,1,2,3].map(x=>({v:String(x),l:String(x)}))},{name:'tl',label:'مدة جلسة التقنية (دقيقة)',type:'dec',value:String(P.techLen)},
-   {name:'ul',label:'مذاكرة الجامعة (دقيقة)',type:'dec',value:String(P.uniLen)},
+   {name:'ul',label:'مذاكرة الجامعة المنصوح بها (دقيقة)',type:'dec',value:String(P.uniLen)},
    {name:'ad',label:'بلوكات الأذكار',type:'seg',value:P.adhkar?'1':'0',options:yn},{name:'ck',label:'بلوكات الطبخ',type:'seg',value:P.cook?'1':'0',options:yn},{name:'fn',label:'بلوك تسجيل المصروفات',type:'seg',value:P.fin?'1':'0',options:yn}
   ],submit:'حفظ',onSubmit:v=>{
    const tr=parseDec(v.travel),rt=parseDec(v.ret),pl=parseDec(v.pl),tl=parseDec(v.tl),ul=parseDec(v.ul),a=hm2m(v.g1),z=hm2m(v.g2)
@@ -1086,10 +1222,12 @@ const ACT={
  tab:id=>{ui.tab=id;render(false);window.scrollTo({top:0})},day:id=>{ui.day=+id;render()},
  blk:(id,el,ev)=>{if(ev&&ev.target&&ev.target.closest('[data-drag-handle]'))return;blockDialog(id)},
  done:id=>{const d=ds(),b=findBlock(id,d);if(!b)return;const want=!b.done;ovrEdit(d,r=>{const o=r.o[id]=r.o[id]||{};o.done=want});if($('#pf').open)blockDialog(id)},
- skip:id=>{ovrEdit(ds(),r=>{r.o[id]=Object.assign(r.o[id]||{},{skip:true})});$('#pf').open&&$('#pf').close();toast('تخطّيته اليوم ✓')},
+ skip:id=>{ovrEdit(ds(),r=>{r.o[id]=Object.assign(r.o[id]||{},{skip:true})});$('#pf').open&&$('#pf').close();toast('أزلته من اليوم ✓')},
  forceSlot:id=>forcePlaceNow(id),
  mvUnp:id=>{const [k,n]=id.split('|');moveDay(k,+n)},
  rangeEdit:id=>{$('#pf').close();formRangeEdit(id)},
+ shuffleDay:()=>shuffleDayOrder(ds()),
+ addStudy:()=>formAddStudy(),
  resetDayManual:()=>{const d=ds();ovrEdit(d,r=>{Object.keys(r.o||{}).forEach(k=>{if(r.o[k]){delete r.o[k].start;delete r.o[k].dur}})});toast('رجّعت الترتيب المقترح ✓')},
  shift:id=>{const [k,m]=id.split('|'),b=findBlock(k);if(!b)return;ovrEdit(ds(),r=>{if(b.adhoc){const a=r.adhoc.find(x=>'ad:'+x.id===k);if(a)a.s+=+m}else r.o[k]=Object.assign(r.o[k]||{},{start:b.s+(+m)})});if($('#pf').open)blockDialog(k)},
  moveTo:id=>{$('#pf').close();formMoveTo(id)},
@@ -1109,7 +1247,7 @@ const ACT={
 }
 const guideHtml=()=>`<div class="dlg-t">دليل اليومية</div><div class="guide">
 <p class="lead">هذي صفحة تجمع كل أقسامك بجدول واحد: <b>الحين وش أسوي؟</b> و<b>بعدين وش عندي؟</b></p>
-<h4>التحكم بالجدول وتقييم الترتيب</h4><ul><li><b>اسحب وأفلت:</b> امسك المقبض <b>⋮⋮</b> على أي بلوك في الجدول واسحبه لمكان جديد.</li><li><b>من كم لكم:</b> اضغط على أي بلوك واختر «من كم لكم…» لتحديد بداية ونهاية واضحة مع معرفة الوقت المقترح.</li><li><b>تقييم الترتيب:</b> يقيّم ترتيب يومك ويعطيك الأسباب إذا كان متوسطاً أو غير مفضّل، بدون إجبارك على تغييره.</li></ul></div><div class="dlg-foot"><div class="dlg-a"><button class="btn pri" id="gclose">تمام</button></div></div>`
+<h4>التحكم بالجدول وتقييم الترتيب</h4><ul><li><b>اسحب وأفلت:</b> امسك المقبض <b>⋮⋮</b> على أي بلوك في الجدول واسحبه لمكان جديد.</li><li><b>🔀 شفل:</b> يجرّب ترتيباً مختلفاً للمرن في كل ضغطة مع بقاء الثابت ثابتاً.</li><li><b>فواصل الوقت والمنصوح به:</b> تشوف الفرق بين كل بلوكين مباشرة، ومعرفة المدة والوقت المنصوح به لكل بلوكة.</li></ul></div><div class="dlg-foot"><div class="dlg-a"><button class="btn pri" id="gclose">تمام</button></div></div>`
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.tagName==='A')return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.id,t,e)}})
 
 const FB_VERSION='12.19.0'
