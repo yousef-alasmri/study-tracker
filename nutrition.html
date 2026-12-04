@@ -36,7 +36,6 @@
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        /* Custom Scrollbar */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
@@ -57,23 +56,31 @@
                 </div>
             </div>
 
-            <!-- Mode Switcher (Normal vs Flexible Liquidity) -->
-            <div class="flex items-center bg-slate-900/90 p-1.5 rounded-xl border border-slate-700/80 shadow-inner">
-                <button id="btnNormalMode" onclick="setMode('normal')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow">
-                    <span>الوضع الطبيعي</span>
-                    <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
-                </button>
-                <button id="btnFlexMode" onclick="setMode('flex')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white">
-                    <span>وضع السيولة المرنة</span>
-                    <span>🛡️</span>
-                </button>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Finance Tab / Back Button -->
+                <a href="finance.html" onclick="handleFinanceNav(event)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-emerald-500/30 transition flex items-center gap-1.5">
+                    <span>💰 المالية</span>
+                    <span>↩</span>
+                </a>
+
+                <!-- Mode Switcher (Normal vs Flexible Liquidity) -->
+                <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700/80 shadow-inner">
+                    <button id="btnNormalMode" onclick="setMode('normal')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow">
+                        <span>الوضع الطبيعي</span>
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                    </button>
+                    <button id="btnFlexMode" onclick="setMode('flex')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white">
+                        <span>وضع السيولة المرنة</span>
+                        <span>🛡️</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
 
-        <!-- Status Banner (Dynamic based on Mode) -->
+        <!-- Status Banner -->
         <div id="modeBanner" class="rounded-2xl p-4 border transition-all duration-300 bg-emerald-950/40 border-emerald-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div class="flex items-start gap-3">
                 <span id="bannerIcon" class="text-2xl mt-0.5">✅</span>
@@ -88,21 +95,20 @@
             </div>
         </div>
 
-        <!-- Daily Macros & Smart Adjustment Alert -->
+        <!-- Daily Macros & Detailed Food Entry -->
         <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <!-- Protein & Calories Tracker -->
+            <!-- Protein & Calories Tracker + Detailed Food Entry -->
             <div class="lg:col-span-2 glass-card rounded-2xl p-5 space-y-5">
                 <div class="flex justify-between items-center border-b border-slate-800 pb-3">
                     <div>
-                        <h3 class="font-bold text-lg text-white">تتبع الماكروز والاحتياج اليومي</h3>
-                        <p class="text-xs text-slate-400">الأولوية القصوى للبروتين الحيواني (لحوم حمراء / أسماك) لحفظ الكتلة العضلية</p>
+                        <h3 class="font-bold text-lg text-white">تتبع الماكروز وإدخال أكل الخطة اليومية</h3>
+                        <p class="text-xs text-slate-400">إدخال تفصيلي بالصنف والوزن (جرام) مع حساب البروتين والنشويات والسعرات</p>
                     </div>
                     <button onclick="resetDailyLog()" class="text-xs text-slate-400 hover:text-rose-400 underline">تصفير اليوم</button>
                 </div>
 
                 <!-- Progress Bars -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Protein -->
                     <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
                         <div class="flex justify-between text-sm mb-1.5">
                             <span class="font-bold text-emerald-400">البروتين (الأساس)</span>
@@ -111,10 +117,9 @@
                         <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
                             <div id="barProtein" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <p class="text-[11px] text-slate-400 mt-2">المصدر: لحم بقري، ستيك، سمك</p>
+                        <p class="text-[11px] text-slate-400 mt-2">الأولوية للحوم والأسماك</p>
                     </div>
 
-                    <!-- Carbs (Dynamic Cap) -->
                     <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
                         <div class="flex justify-between text-sm mb-1.5">
                             <span class="font-bold text-blue-400">النشويات (متغيرة)</span>
@@ -123,10 +128,9 @@
                         <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
                             <div id="barCarbs" class="bg-blue-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <p id="carbRuleNote" class="text-[11px] text-slate-400 mt-2">المصدر: أرز أبيض / بطاطس (حسب الطيبات)</p>
+                        <p id="carbRuleNote" class="text-[11px] text-slate-400 mt-2">رز، خبز أسمر، أو غيرها</p>
                     </div>
 
-                    <!-- Calories -->
                     <div class="bg-slate-900/70 p-4 rounded-xl border border-slate-800">
                         <div class="flex justify-between text-sm mb-1.5">
                             <span class="font-bold text-amber-400">السعرات (تنشيف)</span>
@@ -135,7 +139,7 @@
                         <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
                             <div id="barCals" class="bg-amber-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
-                        <p class="text-[11px] text-slate-400 mt-2">عجز سعرات محسوب مع المشي والتمارين</p>
+                        <p class="text-[11px] text-slate-400 mt-2">عجز سعرات محسوب للتنشيف</p>
                     </div>
                 </div>
 
@@ -148,48 +152,95 @@
                     </div>
                 </div>
 
-                <!-- Quick Meal Logger -->
-                <div>
-                    <h4 class="text-sm font-bold text-slate-300 mb-2.5">إضافة وجبة سريعة (متوافقة مع نظام الطيبات - بدون دجاج أو بيض):</h4>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <button onclick="logMeal('ستيك بقري صافي (200 جم)', 52, 0, 380)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-right transition">
-                            <div class="font-bold text-xs text-white">🥩 ستيك بقري 200غ</div>
-                            <div class="text-[11px] text-emerald-400 mt-0.5">52g بروتين | 0g كارب</div>
-                        </button>
-                        <button onclick="logMeal('دبل سماش برجر منزلي', 48, 4, 430)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-right transition">
-                            <div class="font-bold text-xs text-white">🍔 دبل سماش برجر</div>
-                            <div class="text-[11px] text-emerald-400 mt-0.5">48g بروتين | 4g كارب</div>
-                        </button>
-                        <button onclick="logMeal('فيليه سمك مشوي (200 جم)', 42, 0, 240)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-right transition">
-                            <div class="font-bold text-xs text-white">🐟 سمك مشوي 200غ</div>
-                            <div class="text-[11px] text-emerald-400 mt-0.5">42g بروتين | 0g كارب</div>
-                        </button>
-                        <button onclick="logMeal('صحن أرز أبيض مطبوخ (150 جم)', 4, 42, 195)" class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-right transition">
-                            <div class="font-bold text-xs text-white">🍚 أرز أبيض 150غ</div>
-                            <div class="text-[11px] text-blue-400 mt-0.5">4g بروتين | 42g كارب</div>
-                        </button>
+                <!-- Detailed Plan Food Entry Box (Category + Weight in Grams + Direct Macros) -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-white">إدخال وجبة تفصيلية للخطة اليومية</h4>
+                        <span class="text-[11px] text-slate-400">اختر الصنف الأساسي وأدخل الوزن بالجرام</span>
                     </div>
+
+                    <form onsubmit="handleDetailedMealSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+                        <!-- Basic Food Type Selector -->
+                        <select id="mealPreset" onchange="applyMealPreset()" class="lg:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <option value="rice">🍚 رز (أبيض / مطبوخ)</option>
+                            <option value="brown_bread">🍞 خبز أسمر</option>
+                            <option value="meat">🥩 لحم (بقري / حاشي / مفروم)</option>
+                            <option value="fish">🐟 سمك / تونة مصفاة</option>
+                            <option value="custom">✍️ صنف مخصص</option>
+                        </select>
+
+                        <!-- Custom Name (shown/used for custom or override) -->
+                        <input type="text" id="mealCustomName" placeholder="اسم الصنف (اختياري)" class="lg:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+
+                        <!-- Weight in Grams -->
+                        <input type="number" step="1" min="1" id="mealGrams" placeholder="الوزن (جرام)" oninput="calcFromGrams()" required class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl py-2 px-3 transition">
+                            + تسجيل بالخطة
+                        </button>
+
+                        <!-- Explicit Protein, Carbs, Calories inputs for full clarity/editing -->
+                        <div class="lg:col-span-6 grid grid-cols-3 gap-2.5 pt-1">
+                            <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                                <span class="text-[11px] text-emerald-400 font-bold">بروتين (جم)</span>
+                                <input type="number" step="0.1" id="mealProteinInput" placeholder="0" class="w-16 bg-transparent text-left text-xs font-bold text-white focus:outline-none">
+                            </div>
+                            <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                                <span class="text-[11px] text-blue-400 font-bold">نشويات (جم)</span>
+                                <input type="number" step="0.1" id="mealCarbsInput" placeholder="0" class="w-16 bg-transparent text-left text-xs font-bold text-white focus:outline-none">
+                            </div>
+                            <div class="bg-slate-950/70 border border-slate-800 rounded-xl px-3 py-1.5 flex items-center justify-between">
+                                <span class="text-[11px] text-amber-400 font-bold">سعرات</span>
+                                <input type="number" step="1" id="mealCalsInput" placeholder="0" class="w-16 bg-transparent text-left text-xs font-bold text-white focus:outline-none">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Today's Logged Meals List -->
+                <div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h4 class="text-xs font-bold text-slate-400">سجل الأكل المسجل اليوم:</h4>
+                        <span id="mealsCountBadge" class="text-[11px] text-slate-400">0 وجبة</span>
+                    </div>
+                    <ul id="todayMealsList" class="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                        <!-- Populated via JS -->
+                    </ul>
                 </div>
             </div>
 
-            <!-- Kitchen Inventory Simulator (Crucial for Flexible Liquidity Mode) -->
+            <!-- Kitchen Inventory Simulator (Detailed with Type + Weight in Grams + Protein) -->
             <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex justify-between items-center border-b border-slate-800 pb-3 mb-3">
                         <div>
                             <h3 class="font-bold text-base text-white">مخزون مطبخ البيت</h3>
-                            <p class="text-xs text-slate-400">المرجع الأساسي في وضع السيولة المرنة</p>
+                            <p class="text-xs text-slate-400">إدخال تفصيلي بالصنف والوزن (جرام) لحساب المتوفر</p>
                         </div>
-                        <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300 border border-slate-700">تحديث حي</span>
+                        <span class="text-xs bg-slate-800 px-2.5 py-1 rounded-lg text-slate-300 border border-slate-700">المرجع الحي</span>
                     </div>
 
-                    <form onsubmit="addInventoryItem(event)" class="flex gap-2 mb-3">
-                        <input type="text" id="invName" placeholder="صنف متوفر (مثل: لحم مفروم)" required class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-                        <input type="number" id="invProtein" placeholder="بروتين (جم)" required class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-                        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">+</button>
+                    <form onsubmit="addInventoryItem(event)" class="space-y-2 mb-3 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="invType" onchange="syncInvLabel()" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                <option value="رز">🍚 رز</option>
+                                <option value="خبز أسمر">🍞 خبز أسمر</option>
+                                <option value="لحم">🥩 لحم</option>
+                                <option value="سمك / تونة">🐟 سمك / تونة</option>
+                                <option value="أخرى">📦 صنف آخر</option>
+                            </select>
+                            <input type="text" id="invName" placeholder="تفصيل الصنف (مثلاً: لحم مفروم)" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" step="1" min="1" id="invGrams" placeholder="الوزن (جرام)" oninput="estimateInvProtein()" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <input type="number" step="0.1" id="invProtein" placeholder="بروتين (جم)" required class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                            <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold">+ إضافة للمخزون</button>
+                        </div>
                     </form>
 
-                    <ul id="inventoryList" class="space-y-2 max-h-52 overflow-y-auto pr-1">
+                    <ul id="inventoryList" class="space-y-2 max-h-56 overflow-y-auto pr-1">
                         <!-- Populated via JS -->
                     </ul>
                 </div>
@@ -226,9 +277,10 @@
             </div>
 
             <!-- Add Grocery Item Form -->
-            <form id="groceryForm" onsubmit="addGroceryItem(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 mb-4">
-                <input type="text" id="grocName" placeholder="اسم الصنف (مثل: لحم عجل مفروم 1 كجم)" required class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-                <input type="number" id="grocProtein" placeholder="إجمالي البروتين (جم)" required class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            <form id="groceryForm" onsubmit="addGroceryItem(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 mb-4">
+                <input type="text" id="grocName" placeholder="اسم الصنف (مثل: لحم عجل مفروم)" required class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                <input type="number" step="1" id="grocGrams" placeholder="الوزن الكلي (جرام)" required class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+                <input type="number" step="0.1" id="grocProtein" placeholder="إجمالي البروتين (جم)" required class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
                 <input type="number" step="0.01" id="grocPrice" placeholder="التكلفة (ر.س)" required class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
                 <button type="submit" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs rounded-xl py-2 transition">+ إضافة للقائمة</button>
             </form>
@@ -240,6 +292,7 @@
                         <tr class="border-b border-slate-800 text-xs text-slate-400">
                             <th class="py-2.5 px-3">تم الشراء</th>
                             <th class="py-2.5 px-3">الصنف الغذائي</th>
+                            <th class="py-2.5 px-3">الوزن (جم)</th>
                             <th class="py-2.5 px-3">البروتين الكلي</th>
                             <th class="py-2.5 px-3">كفاءة البروتين (جم/ريال)</th>
                             <th class="py-2.5 px-3">التكلفة</th>
@@ -264,9 +317,17 @@
     </main>
 
     <script>
-        // --- State Management (LocalStorage Synced) ---
+        // Per-100g reference values for quick calculation (editable directly before logging)
+        const foodPer100g = {
+            rice:        { label: 'رز',         protein: 2.7,  carbs: 28.0, cals: 130 },
+            brown_bread: { label: 'خبز أسمر',  protein: 9.0,  carbs: 43.0, cals: 247 },
+            meat:        { label: 'لحم',        protein: 26.0, carbs: 0.0,  cals: 250 },
+            fish:        { label: 'سمك / تونة', protein: 25.0, carbs: 0.0,  cals: 130 },
+            custom:      { label: 'صنف مخصص',  protein: 0.0,  carbs: 0.0,  cals: 0 }
+        };
+
         const defaultState = {
-            mode: 'normal', // 'normal' | 'flex'
+            mode: 'normal',
             budget: 450.00,
             daily: {
                 protein: 0,
@@ -274,41 +335,108 @@
                 cals: 0,
                 targetProtein: 135,
                 baseTargetCarbs: 160,
-                targetCals: 1850
+                targetCals: 1850,
+                meals: []
             },
             inventory: [
-                { id: 1, name: 'لحم بقري مفروم (متبقي بالثلاجة)', protein: 85 },
-                { id: 2, name: 'أرز أبيض بسمتي', protein: 12 },
-                { id: 3, name: 'تونة / سمك مجمد', protein: 45 }
+                { id: 1, type: 'لحم', name: 'لحم بقري مفروم', grams: 400, protein: 104 },
+                { id: 2, type: 'رز', name: 'أرز أبيض بسمتي', grams: 1000, protein: 27 },
+                { id: 3, type: 'خبز أسمر', name: 'خبز أسمر شرائح', grams: 300, protein: 27 }
             ],
             groceries: [
-                { id: 101, name: 'لحم حاشي / بقري صافي (1.5 كجم)', protein: 315, price: 68.00, checked: true },
-                { id: 102, name: 'فيليه سمك أبيض مجمد (1 كجم)', protein: 190, price: 29.00, checked: true },
-                { id: 103, name: 'أرز أبيض (5 كجم)', protein: 350, price: 38.00, checked: false }
+                { id: 101, name: 'لحم حاشي / بقري صافي', grams: 1500, protein: 390, price: 68.00, checked: true },
+                { id: 102, name: 'تونة مصفاة / سمك', grams: 1000, protein: 250, price: 29.00, checked: true },
+                { id: 103, name: 'أرز أبيض', grams: 5000, protein: 135, price: 38.00, checked: false }
             ],
             financeLogs: [
-                { id: 1, date: '2026-12-01', desc: 'مقاضي أسبوعية - بروتين ولحوم (نظام الغذاء)', amount: 115.00 }
+                { id: 1, date: '2026-12-04', desc: 'مقاضي أسبوعية - بروتين ولحوم (نظام الغذاء)', amount: 115.00 }
             ]
         };
 
         let state = JSON.parse(localStorage.getItem('yousef_nutrition_state')) || defaultState;
+        if (!state.daily.meals) state.daily.meals = [];
 
         function saveState() {
             localStorage.setItem('yousef_nutrition_state', JSON.stringify(state));
             renderAll();
         }
 
-        // --- Mode Switching Logic ---
+        // Navigate back to Finance tab/page cleanly
+        function handleFinanceNav(e) {
+            // If parent shell listens for tab navigation or hash, support both standard link and SPA event
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'NAVIGATE_TAB', tab: 'finance' }, '*');
+            }
+        }
+
         function setMode(newMode) {
             state.mode = newMode;
             saveState();
         }
 
-        // --- Daily Macros & Protein-Deficit Carb Reduction Rule ---
-        function logMeal(name, protein, carbs, cals) {
-            state.daily.protein += protein;
-            state.daily.carbs += carbs;
-            state.daily.cals += cals;
+        function applyMealPreset() {
+            const presetKey = document.getElementById('mealPreset').value;
+            const customInput = document.getElementById('mealCustomName');
+            if (presetKey !== 'custom' && !customInput.value.trim()) {
+                customInput.placeholder = `تفصيل (${foodPer100g[presetKey].label}) اختياري`;
+            }
+            calcFromGrams();
+        }
+
+        function calcFromGrams() {
+            const presetKey = document.getElementById('mealPreset').value;
+            const grams = parseFloat(document.getElementById('mealGrams').value);
+            if (!grams || grams <= 0 || presetKey === 'custom') return;
+
+            const ref = foodPer100g[presetKey];
+            const factor = grams / 100;
+            document.getElementById('mealProteinInput').value = (ref.protein * factor).toFixed(1);
+            document.getElementById('mealCarbsInput').value = (ref.carbs * factor).toFixed(1);
+            document.getElementById('mealCalsInput').value = Math.round(ref.cals * factor);
+        }
+
+        function handleDetailedMealSubmit(e) {
+            e.preventDefault();
+            const presetKey = document.getElementById('mealPreset').value;
+            const customName = document.getElementById('mealCustomName').value.trim();
+            const grams = parseFloat(document.getElementById('mealGrams').value) || 0;
+
+            const baseLabel = customName || foodPer100g[presetKey].label;
+            const fullName = grams > 0 ? `${baseLabel} (${grams} جم)` : baseLabel;
+
+            const protein = parseFloat(document.getElementById('mealProteinInput').value) || 0;
+            const carbs = parseFloat(document.getElementById('mealCarbsInput').value) || 0;
+            const cals = parseFloat(document.getElementById('mealCalsInput').value) || 0;
+
+            state.daily.protein = +(state.daily.protein + protein).toFixed(1);
+            state.daily.carbs = +(state.daily.carbs + carbs).toFixed(1);
+            state.daily.cals = Math.round(state.daily.cals + cals);
+
+            state.daily.meals.unshift({
+                id: Date.now(),
+                name: fullName,
+                grams,
+                protein,
+                carbs,
+                cals
+            });
+
+            document.getElementById('mealCustomName').value = '';
+            document.getElementById('mealGrams').value = '';
+            document.getElementById('mealProteinInput').value = '';
+            document.getElementById('mealCarbsInput').value = '';
+            document.getElementById('mealCalsInput').value = '';
+
+            saveState();
+        }
+
+        function removeLoggedMeal(mealId) {
+            const target = state.daily.meals.find(m => m.id === mealId);
+            if (!target) return;
+            state.daily.protein = Math.max(0, +(state.daily.protein - target.protein).toFixed(1));
+            state.daily.carbs = Math.max(0, +(state.daily.carbs - target.carbs).toFixed(1));
+            state.daily.cals = Math.max(0, Math.round(state.daily.cals - target.cals));
+            state.daily.meals = state.daily.meals.filter(m => m.id !== mealId);
             saveState();
         }
 
@@ -316,17 +444,47 @@
             state.daily.protein = 0;
             state.daily.carbs = 0;
             state.daily.cals = 0;
+            state.daily.meals = [];
             saveState();
         }
 
-        // --- Kitchen Inventory (For Flexible Liquidity Simulation) ---
+        // --- Kitchen Inventory (Type + Weight in Grams + Protein) ---
+        function syncInvLabel() {
+            const typeVal = document.getElementById('invType').value;
+            const nameInput = document.getElementById('invName');
+            if (!nameInput.value.trim()) {
+                nameInput.placeholder = `اسم/نوع ${typeVal}`;
+            }
+            estimateInvProtein();
+        }
+
+        function estimateInvProtein() {
+            const typeVal = document.getElementById('invType').value;
+            const grams = parseFloat(document.getElementById('invGrams').value);
+            if (!grams || grams <= 0) return;
+
+            let per100 = 0;
+            if (typeVal === 'لحم') per100 = 26;
+            else if (typeVal === 'سمك / تونة') per100 = 25;
+            else if (typeVal === 'خبز أسمر') per100 = 9;
+            else if (typeVal === 'رز') per100 = 2.7;
+
+            if (per100 > 0) {
+                document.getElementById('invProtein').value = ((grams / 100) * per100).toFixed(1);
+            }
+        }
+
         function addInventoryItem(e) {
             e.preventDefault();
+            const type = document.getElementById('invType').value;
             const name = document.getElementById('invName').value.trim();
-            const protein = parseFloat(document.getElementById('invProtein').value);
-            if (!name || isNaN(protein)) return;
-            state.inventory.push({ id: Date.now(), name, protein });
+            const grams = parseFloat(document.getElementById('invGrams').value) || 0;
+            const protein = parseFloat(document.getElementById('invProtein').value) || 0;
+            if (!name) return;
+
+            state.inventory.push({ id: Date.now(), type, name, grams, protein });
             document.getElementById('invName').value = '';
+            document.getElementById('invGrams').value = '';
             document.getElementById('invProtein').value = '';
             saveState();
         }
@@ -337,15 +495,16 @@
         }
 
         function simulateFlexPlan() {
-            const totalAvailProtein = state.inventory.reduce((sum, item) => sum + item.protein, 0);
+            const totalAvailProtein = state.inventory.reduce((sum, item) => sum + (parseFloat(item.protein) || 0), 0);
+            const totalAvailGrams = state.inventory.reduce((sum, item) => sum + (parseFloat(item.grams) || 0), 0);
             const resBox = document.getElementById('simulationResult');
             resBox.classList.remove('hidden');
 
             if (totalAvailProtein >= state.daily.targetProtein) {
-                resBox.innerHTML = `<span class="text-emerald-400 font-bold">✅ تغطية ممتازة من البيت:</span> المتوفر يكفي لتغطية <strong>${totalAvailProtein} جم</strong> بروتين (أعلى من هدفك اليومي). حافظ على النشويات عند 140 جم.`;
+                resBox.innerHTML = `<span class="text-emerald-400 font-bold">✅ تغطية ممتازة من البيت (${totalAvailGrams} جم إجمالي):</span> المتوفر يكفي لتغطية <strong>${totalAvailProtein.toFixed(1)} جم</strong> بروتين (أعلى من هدفك اليومي). حافظ على النشويات عند 140 جم.`;
             } else {
-                const deficit = state.daily.targetProtein - totalAvailProtein;
-                resBox.innerHTML = `<span class="text-amber-400 font-bold">⚠️ عجز بروتين متوقع (${deficit} جم):</span> المتاح بالبيت يعطي <strong>${totalAvailProtein} جم</strong> فقط. حسب شرط التنشيف: <strong>تم خفض سقف النشويات إلى 90-100 جم</strong> لتعويض نقص البروتين ومنع زيادة الدهون.`;
+                const deficit = (state.daily.targetProtein - totalAvailProtein).toFixed(1);
+                resBox.innerHTML = `<span class="text-amber-400 font-bold">⚠️ عجز بروتين متوقع (${deficit} جم):</span> المتاح بالبيت (${totalAvailGrams} جم) يعطي <strong>${totalAvailProtein.toFixed(1)} جم</strong> بروتين فقط. حسب شرط التنشيف: <strong>تم خفض سقف النشويات إلى 90-100 جم</strong> لتعويض نقص البروتين ومنع زيادة الدهون.`;
             }
         }
 
@@ -357,12 +516,14 @@
                 return;
             }
             const name = document.getElementById('grocName').value.trim();
-            const protein = parseFloat(document.getElementById('grocProtein').value);
-            const price = parseFloat(document.getElementById('grocPrice').value);
-            if (!name || isNaN(protein) || isNaN(price)) return;
+            const grams = parseFloat(document.getElementById('grocGrams').value) || 0;
+            const protein = parseFloat(document.getElementById('grocProtein').value) || 0;
+            const price = parseFloat(document.getElementById('grocPrice').value) || 0;
+            if (!name || price <= 0) return;
 
-            state.groceries.push({ id: Date.now(), name, protein, price, checked: true });
+            state.groceries.push({ id: Date.now(), name, grams, protein, price, checked: true });
             document.getElementById('grocName').value = '';
+            document.getElementById('grocGrams').value = '';
             document.getElementById('grocProtein').value = '';
             document.getElementById('grocPrice').value = '';
             saveState();
@@ -392,7 +553,6 @@
                 }
             }
 
-            // Deduct budget & log to finance
             state.budget = Math.max(0, state.budget - totalCost);
             const today = new Date().toISOString().split('T')[0];
             state.financeLogs.unshift({
@@ -402,15 +562,18 @@
                 amount: totalCost
             });
 
-            // Move purchased items to kitchen inventory
             checkedItems.forEach(item => {
-                state.inventory.push({ id: Date.now() + Math.random(), name: item.name, protein: item.protein });
+                state.inventory.push({
+                    id: Date.now() + Math.random(),
+                    type: 'مشتريات',
+                    name: item.name,
+                    grams: item.grams || 0,
+                    protein: item.protein || 0
+                });
             });
 
-            // Remove checked items from cart
             state.groceries = state.groceries.filter(g => !g.checked);
 
-            // Auto-switch to Flex mode if budget depleted
             if (state.budget <= 20) {
                 state.mode = 'flex';
             }
@@ -418,26 +581,24 @@
             saveState();
         }
 
-        // --- UI Rendering ---
         function renderAll() {
             const isFlex = state.mode === 'flex';
 
-            // 1. Mode Buttons & Banner
             const btnNormal = document.getElementById('btnNormalMode');
             const btnFlex = document.getElementById('btnFlexMode');
             const banner = document.getElementById('modeBanner');
 
             if (isFlex) {
-                btnFlex.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 bg-amber-600 text-white shadow';
-                btnNormal.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white';
+                btnFlex.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-amber-600 text-white shadow';
+                btnNormal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white';
                 banner.className = 'rounded-2xl p-4 border transition-all duration-300 bg-amber-950/40 border-amber-500/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4';
                 document.getElementById('bannerIcon').textContent = '🛡️';
                 document.getElementById('bannerTitle').textContent = 'وضع السيولة المرنة مفعّل: التوزيع المالي متوقف مؤقتاً';
                 document.getElementById('bannerTitle').className = 'font-bold text-amber-400 text-base';
                 document.getElementById('bannerDesc').textContent = 'تم إيقاف رحلات الشراء الجديدة. النظام يحاكي خطتك من مخزون مطبخ البيت مع ضبط سقف النشويات تلقائياً لحماية التنشيف.';
             } else {
-                btnNormal.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 bg-emerald-600 text-white shadow';
-                btnFlex.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 text-slate-400 hover:text-white';
+                btnNormal.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-emerald-600 text-white shadow';
+                btnFlex.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-400 hover:text-white';
                 banner.className = 'rounded-2xl p-4 border transition-all duration-300 bg-emerald-950/40 border-emerald-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4';
                 document.getElementById('bannerIcon').textContent = '✅';
                 document.getElementById('bannerTitle').textContent = 'الوضع الطبيعي مفعّل: التوزيع المالي ورحلات الشراء نشطة';
@@ -447,7 +608,6 @@
 
             document.getElementById('budgetDisplay').textContent = `${state.budget.toFixed(2)} ر.س`;
 
-            // 2. Dynamic Carb Cap Rule (If Protein < 70% of target OR Flex Mode is ON)
             const proteinRatio = state.daily.protein / state.daily.targetProtein;
             const shouldCutCarbs = isFlex || proteinRatio < 0.65;
             const activeCarbTarget = shouldCutCarbs ? 100 : state.daily.baseTargetCarbs;
@@ -460,7 +620,6 @@
                 carbAlert.classList.add('hidden');
             }
 
-            // Update Macro Numbers & Bars
             document.getElementById('curProtein').textContent = state.daily.protein;
             document.getElementById('targetProtein').textContent = state.daily.targetProtein;
             document.getElementById('barProtein').style.width = `${Math.min(100, (state.daily.protein / state.daily.targetProtein) * 100)}%`;
@@ -476,19 +635,40 @@
             document.getElementById('targetCals').textContent = state.daily.targetCals;
             document.getElementById('barCals').style.width = `${Math.min(100, (state.daily.cals / state.daily.targetCals) * 100)}%`;
 
-            // 3. Kitchen Inventory List
+            // Today's Meals List
+            const mealsUl = document.getElementById('todayMealsList');
+            document.getElementById('mealsCountBadge').textContent = `${state.daily.meals.length} وجبة`;
+            if (state.daily.meals.length === 0) {
+                mealsUl.innerHTML = `<li class="text-xs text-slate-500 bg-slate-900/40 px-3 py-2 rounded-lg border border-slate-800/60">لم يتم تسجيل وجبات في الخطة اليوم بعد.</li>`;
+            } else {
+                mealsUl.innerHTML = state.daily.meals.map(m => `
+                    <li class="flex justify-between items-center bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800 text-xs">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-bold text-white">${m.name}</span>
+                            <span class="text-emerald-400">بروتين: ${m.protein}g</span>
+                            <span class="text-blue-400">كارب: ${m.carbs}g</span>
+                            <span class="text-amber-400">${m.cals} سعرة</span>
+                        </div>
+                        <button onclick="removeLoggedMeal(${m.id})" class="text-slate-500 hover:text-rose-400 font-bold px-1.5">✕</button>
+                    </li>
+                `).join('');
+            }
+
+            // Kitchen Inventory List
             const invList = document.getElementById('inventoryList');
             invList.innerHTML = state.inventory.map(item => `
                 <li class="flex justify-between items-center bg-slate-900/80 px-3 py-2 rounded-lg border border-slate-800 text-xs">
-                    <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-1.5 py-0.5 rounded border border-slate-700">${item.type || 'صنف'}</span>
                         <span class="font-bold text-slate-200">${item.name}</span>
-                        <span class="text-emerald-400 mr-2">(${item.protein}g بروتين)</span>
+                        ${item.grams ? `<span class="text-slate-400">• ${item.grams} جم</span>` : ''}
+                        <span class="text-emerald-400 font-bold">(${item.protein}g بروتين)</span>
                     </div>
                     <button onclick="removeInventoryItem(${item.id})" class="text-slate-500 hover:text-rose-400 font-bold px-1">✕</button>
                 </li>
             `).join('');
 
-            // 4. Shopping Section State (Disabled/Dimmed in Flex Mode)
+            // Shopping Section State
             const shoppingSection = document.getElementById('shoppingSection');
             const btnCheckout = document.getElementById('btnCheckout');
             const badge = document.getElementById('financeSyncBadge');
@@ -505,18 +685,18 @@
                 badge.className = 'text-[11px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold';
             }
 
-            // Grocery Table
             const tbody = document.getElementById('groceryTableBody');
             let cartSum = 0;
             tbody.innerHTML = state.groceries.map(g => {
                 if (g.checked) cartSum += g.price;
-                const efficiency = (g.protein / g.price).toFixed(1);
+                const efficiency = g.price > 0 ? (g.protein / g.price).toFixed(1) : '0.0';
                 return `
                     <tr class="hover:bg-slate-800/40 transition">
                         <td class="py-2.5 px-3">
                             <input type="checkbox" ${g.checked ? 'checked' : ''} onchange="toggleGroceryCheck(${g.id})" class="w-4 h-4 accent-emerald-500 rounded cursor-pointer">
                         </td>
                         <td class="py-2.5 px-3 font-medium ${g.checked ? 'text-white' : 'text-slate-400'}">${g.name}</td>
+                        <td class="py-2.5 px-3 text-xs text-slate-300">${g.grams ? g.grams + ' جم' : '-'}</td>
                         <td class="py-2.5 px-3 text-emerald-400 font-bold">${g.protein} جم</td>
                         <td class="py-2.5 px-3 text-xs text-slate-300">${efficiency} جم / ر.س</td>
                         <td class="py-2.5 px-3 font-bold text-white">${g.price.toFixed(2)} ر.س</td>
@@ -529,7 +709,6 @@
 
             document.getElementById('cartTotal').textContent = `${cartSum.toFixed(2)} ر.س`;
 
-            // Finance Sync Logs
             const logList = document.getElementById('financeLogList');
             logList.innerHTML = state.financeLogs.map(log => `
                 <div class="flex justify-between items-center bg-slate-900/60 px-3.5 py-2 rounded-xl border border-slate-800/80 text-xs">
@@ -543,7 +722,6 @@
             `).join('');
         }
 
-        // Initial Render
         renderAll();
     </script>
 </body>
