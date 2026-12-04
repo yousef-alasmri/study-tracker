@@ -79,6 +79,13 @@ input,select{font-family:inherit;color:inherit}
 .mnav button:active{background:rgba(255,255,255,.08)}
 .mnav span{font-size:13px;font-weight:600;min-width:104px;text-align:center}
 
+
+.flex-card{border:1px solid rgba(230,195,106,.32);background:linear-gradient(135deg,rgba(230,195,106,.11),rgba(47,216,164,.05))}
+.flex-card.on{border-color:rgba(255,163,92,.45);background:linear-gradient(135deg,rgba(255,163,92,.14),rgba(230,195,106,.06))}
+.flex-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.flex-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:99px;background:rgba(255,163,92,.18);color:#ffc58f;border:1px solid rgba(255,163,92,.35)}
+.flex-pill.off{background:rgba(47,216,164,.14);color:var(--emerald);border-color:rgba(47,216,164,.3)}
+
 /* ---------- hero ---------- */
 .hero{overflow:hidden;padding:22px 20px;border:1px solid rgba(47,216,164,.2);
   background:radial-gradient(520px 240px at 92% 0%,rgba(47,216,164,.24),transparent 62%),linear-gradient(135deg,#0e3b31,#0a2722 55%,#08211d)}
@@ -416,7 +423,7 @@ function seedDebts(){return[
 function freshReal(){return{
   v:3,
   // الراتب 2,600 — يبقى لك 2,500 — ينحجز 100 تلقائياً للديون
-  settings:{salary:260000,payday:1,hold:10000,holdSet:true,bankDebt:962594,order:'newest',investTarget:0},
+  settings:{salary:260000,payday:1,hold:10000,holdSet:true,bankDebt:962594,order:'newest',investTarget:0,flexMode:false,flexNote:''},
   cats:CAT_DEFAULTS.map(c=>({...c,budget:0})),
   tx:[],payments:[],invest:[],
   debts:seedDebts()
@@ -434,6 +441,11 @@ function migrate(o){
     if(o.settings.order==='oldest')o.settings.order='newest'
     o.settings.investTarget=o.settings.investTarget||0
     o.v=3
+  }
+  if((o.v||1)<4){
+    o.settings.flexMode=!!o.settings.flexMode
+    o.settings.flexNote=o.settings.flexNote||''
+    o.v=4
   }
   return o
 }
@@ -714,6 +726,30 @@ function viewOverview(){
   else sub=P.expected?'الدخل متوقع (ما سجّلت الراتب بعد)':'ملخص '+ymLabel(ym)
   const salCall=(isCur&&P.expected)?`<div class="callout" style="background:linear-gradient(90deg,rgba(47,216,164,.16),rgba(47,216,164,.04));border-color:rgba(47,216,164,.35)"><div><b style="color:var(--emerald)">نزل راتب ${MONTHS[ym%12]}؟</b><br>سجّله وحدد كم يبقى لك وكم انحجز، ويتحدث كل شي تلقائياً.</div><button class="btn pri sm" data-act="salary">سجّل الراتب</button></div>`:''
   const callout=(!s.holdSet&&debtLeft>0)?`<div class="callout"><div><b>كم ينحجز من راتبك تلقائياً؟</b><br>حدده عشان أحسب المتاح الحقيقي وموعد خلاص الديون.</div><button class="btn gold sm" data-act="settings">حدّده الحين</button></div>`:''
+  const foodCat=d.cats.find(c=>c.id==='food')
+  const foodRem=foodCat&&foodCat.budget>0?(foodCat.budget-(st.byCat.food||0)):null
+  const lowCash=(isCur && !s.flexMode && (P.remain<=15000 || (foodRem!==null && foodRem<=5000)))
+  const flexCard=`<div class="card flex-card ${s.flexMode?'on':''}" style="margin-bottom:14px">
+    <div class="flex-row">
+      <div style="flex:1;min-width:200px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <b style="font-size:15px">🟡 وضع السيولة المرنة</b>
+          <span class="flex-pill ${s.flexMode?'':'off'}">${s.flexMode?'مفعّل الآن':'الوضع الطبيعي'}</span>
+        </div>
+        <div class="muted" style="font-size:12.5px;line-height:1.7">
+          ${s.flexMode
+            ? 'أنت الآن في وضع التقشف والاعتماد على المتاح بالبيت. قسم <b>الغذاء</b> ينتقل تلقائياً لمطبخ المتاح بالبيت بدون ما يطالبك بمشتريات جديدة'+(s.flexNote?' ('+esc(s.flexNote)+')':'')+'.'
+            : (lowCash
+              ? '<span style="color:#ffc58f"><b>تنبيه سيولة:</b> المتبقي من الشهر أو ميزانية الأكل صار قليل. تقدر تفعّل وضع السيولة المرنة عشان يمشي أكلك من المتاح بالبيت لين ينزل الراتب.</span>'
+              : 'إذا تأخر الراتب أو خلصت ميزانية الشهر، فعّله بضغطة زر عشان يمشي أكلك من الموجود بالبيت ويحترم خطتك بدون ضغط.')}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${s.flexMode?'<a class="btn sm gold" href="nutrition.html">افتح مطبخ البيت ›</a>':''}
+        <button class="btn sm ${s.flexMode?'':'pri'}" data-act="toggleFlex">${s.flexMode?'إيقاف الوضع':'تفعيل الآن'}</button>
+      </div>
+    </div>
+  </div>`
   // مخطط المصروف التراكمي
   const n=dn,ti=isCur?Math.min(td,n)-1:(ym<cur?n-1:-1)
   let cumHTML='<div class="empty">اختر شهراً فيه مصاريف</div>'
@@ -738,7 +774,7 @@ function viewOverview(){
     <div class="stat"><div class="l">المتبقي من الديون</div><div class="v">${amt(debtLeft)} ${CUR}</div>
     <div class="l" style="margin-top:8px">${sim?'متوقع الانتهاء':'موعد الانتهاء'}</div><div class="v" style="font-size:15px">${sim?etaLabel(sim.total,nextPayYM(d)):'<span class="faint">حدد الحجز الشهري</span>'}</div></div></div>`
   const recent=[...d.tx].sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,6)
-  return `${callout}${salCall}
+  return `${callout}${salCall}${flexCard}
   <div class="grid g-hero">
    <div class="card hero"><div class="hero-row"><div class="hero-l"><div class="lbl">المتبقي من ${ymLabel(ym)}</div>
      <div class="big ${P.remain<0?'neg':''}">${amt(P.remain)}${CUR}</div><div class="hero-sub">${sub}</div></div>
@@ -870,7 +906,16 @@ function viewBudget(){
       <input class="env-in" inputmode="decimal" value="${bu?mny(bu).replace(/,/g,''):''}" placeholder="0" data-bind="budget" data-id="${c.id}"></div>
       <div class="bar"><i style="width:${Math.min(100,pct)}%;background:${col}"></i></div></div>`}).join('')
   const usedPct=P.base>0?Math.min(100,sumB/P.base*100):0
-  return `<div class="sec-h"><h2>الميزانية</h2>${monthNav()}</div>
+  const flexBud=`<div class="card flex-card ${d.settings.flexMode?'on':''}" style="margin-bottom:14px">
+    <div class="flex-row">
+      <div style="flex:1;min-width:200px">
+        <b style="font-size:14.5px">🟡 وضع السيولة المرنة: ${d.settings.flexMode?'مفعّل':'متوقف'}</b>
+        <div class="faint" style="font-size:12px;margin-top:2px">${d.settings.flexMode?'توزيع الميزانية مؤجّل مؤقتاً، وقسم الغذاء شغّال على «المتاح بالبيت» بأقرب تركيبة لخطتك.':'فعّله وقت انضغاط السيولة عشان ينتقل قسم الغذاء لوضع الطبخ من المتاح بالبيت.'}</div>
+      </div>
+      <button class="btn sm ${d.settings.flexMode?'':'gold'}" data-act="toggleFlex">${d.settings.flexMode?'رجوع للطبيعي':'تفعيل الوضع'}</button>
+    </div>
+  </div>`
+  return `<div class="sec-h"><h2>الميزانية</h2>${monthNav()}</div>${flexBud}
   <div class="card hero" style="margin-bottom:14px"><div class="hero-row"><div class="hero-l"><div class="lbl">غير موزّع على الفئات</div>
     <div class="big ${free<0?'neg':''}">${amt(free)}${CUR}</div><div class="hero-sub">${free<0?'وزّعت أكثر من المتاح':free===0?'كل ريال له وظيفة ✓':'وزّعه على فئة أو اتركه كاحتياط'}</div></div>
     ${ring(usedPct,{size:104,c1:'#e6c36a',c2:'#2fd8a4',th:10,center:`<b>${Math.round(usedPct)}%</b><small>موزّع</small>`})}</div>
@@ -1215,6 +1260,18 @@ const ACT={
   prevM:()=>{ui.ym--;render()},nextM:()=>{ui.ym++;render()},
   filt:id=>{ui.catFilter=id||null;render()},
   toggleDemo:()=>{demoOn=!demoOn;DEMO=null;try{localStorage.setItem(KEY_DEMO,demoOn?'1':'0')}catch(e){};ui.simH=null;render();toast(demoOn?'وضع المعاينة':'بياناتك الحقيقية')},
+  toggleFlex:()=>{
+    const d=D(),s=d.settings
+    if(s.flexMode){
+      s.flexMode=false;s.flexNote='';persist();render();done('رجعت للوضع الطبيعي ✓')
+    }else{
+      openForm({title:'تفعيل وضع السيولة المرنة',sub:'بيتحول قسم الغذاء تلقائياً إلى «مطبخ المتاح بالبيت» عشان يركّب لك وجبات من الموجود بالبيت بأقرب شكل لخطتك بدون شراء.',fields:[
+        {name:'note',label:'سبب التفعيل (اختياري)',value:s.flexNote||'',ph:'مثال: آخر الشهر / بانتظار الراتب'}
+      ],submit:'تفعيل الوضع',onSubmit:v=>{
+        s.flexMode=true;s.flexNote=(v.note||'').trim();persist();render();done('تم تفعيل وضع السيولة المرنة ✓')
+      }})
+    }
+  },
   settings:()=>formSettings(),
   fab:()=>{ui.tab==='debts'?formPay(''):ui.tab==='invest'?formPos():formTx()},
   delTx:id=>askConfirm('حذف هذي المعاملة؟',()=>{const d=D();d.tx=d.tx.filter(t=>t.id!==id);persist();render();done('تم الحذف')}),
